@@ -108,7 +108,9 @@ a{color:inherit;text-decoration:none}
   border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:var(--sh);
   transition:border-color .15s ease,color .15s ease}
 .link-pack:hover{border-color:var(--ink);color:var(--ink)}
-@media(max-width:820px){.topbar-links a:not(.link-buy){display:none}}
+.topbar-sep{width:1px;height:18px;background:var(--line)}
+@media(max-width:1100px){.topbar-links{gap:16px}.topbar-links a{font-size:13px}}
+@media(max-width:820px){.topbar-links a:not(.link-buy),.topbar-sep{display:none}}
 /* Opening the pack is the whole front door, so the way back to it has to
    survive on a phone. It shortens to "Reopen" rather than disappearing, and
    the bar tightens around it so the brand still fits on one line. */
@@ -354,6 +356,10 @@ section[id]{scroll-margin-top:76px}
     <nav class="topbar-links" aria-label="Sections">
       <a href="#board">Card list</a><a href="#rarity">Rarity System</a>
       <a href="#art">The Art</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <a href="https://www.instagram.com/chesstradingcards/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.kickstarter.com/projects/1599635132/chess-trading-cards-a-new-kind-of-chess-collectible" target="_blank" rel="noopener">Kickstarter</a>
+      <a href="mailto:matthew@chesstradingcard.com">Contact</a>
       <button type="button" id="replay" class="link-pack">Reopen<span class="link-pack-long"> the site</span></button>
       <a href="https://chess-trading-cards.myshopify.com/" class="link-buy">Shop</a>
     </nav>
@@ -527,7 +533,7 @@ section[id]{scroll-margin-top:76px}
     <div class="wrap">
       <div class="foot-in">
         <p class="t">Chess deserves better collectibles</p>
-        <div class="foot-links"><a href="#">Instagram</a><a href="#">Kickstarter</a><a href="#">Contact</a></div>
+        <div class="foot-links"><a href="https://www.instagram.com/chesstradingcards/" target="_blank" rel="noopener">Instagram</a><a href="https://www.kickstarter.com/projects/1599635132/chess-trading-cards-a-new-kind-of-chess-collectible" target="_blank" rel="noopener">Kickstarter</a><a href="mailto:matthew@chesstradingcard.com">Contact</a></div>
       </div>
       <div class="colophon"><span class="data">For more, visit us at: chesstradingcard.com</span></div>
     </div>
@@ -947,6 +953,15 @@ function boot(){
       // the two coplanar surfaces cannot z-fight
       polygonOffset:kind==='body', polygonOffsetFactor:1, polygonOffsetUnits:1
     });
+    /* r128 keys its program cache on onBeforeCompile.toString(), and these
+       three closures stringify identically, so all three materials share
+       whichever source compiles first. Uniform values stay per material, so
+       the strip and the body survive that: they differ only by uniforms. The
+       back does not. Its source is the one that leaves the tear cut out, and
+       without it the back inherits the body's cut, discards everything left
+       of the fold and shows bare lining down that edge whenever the pack is
+       spun around. Keying by kind gives each its own program. */
+    m.customProgramCacheKey=function(){ return 'pack-'+kind; };
     m.onBeforeCompile=function(sh){
       sh.uniforms.uFront={value:0}; sh.uniforms.uK={value:H*0.19};
       sh.uniforms.uMaxA={value:isStrip?1.05:0.0};
@@ -1005,7 +1020,7 @@ function boot(){
             // cos, not sin: the back face is rotated 180 degrees, so only an
             // even function puts its teeth in the same place as the front's.
             // A real crimp is cut through both layers at once.
-            'float ey = uH*0.5 - 0.009*(0.5+0.5*cos(vLoc.x*420.0));',
+            'float ey = uH*0.5 - 0.019*(0.5+0.5*cos(vLoc.x*126.0));',
             'if(abs(vLoc.y) > ey) discard;');
           return cuts.join('\n');
         }());
@@ -1197,7 +1212,13 @@ function boot(){
      tucked just behind the pack and nudged down-right, not flung off it */
   var caster=new THREE.DirectionalLight(0xffffff,0);
   caster.position.set(-0.30,0.72,3.2); caster.castShadow=true;
-  caster.shadow.mapSize.set(2048,2048); caster.shadow.radius=12;
+  /* Softness here is texel size, not `radius`: PCFSoftShadowMap scales its
+     own kernel by the shadow texel and ignores radius entirely, so 2048 over
+     a 4.8-unit camera gave a 0.16 mm texel and an edge sharp enough to read
+     as a cut-out slab rather than a bag on a surface. 256 puts the texel near
+     0.6 mm and spreads the penumbra to a few millimetres, which is about what
+     a softbox this close throws. It is also the cheaper map. */
+  caster.shadow.mapSize.set(256,256);
   caster.shadow.camera.near=0.5; caster.shadow.camera.far=12;
   caster.shadow.camera.left=-2.4; caster.shadow.camera.right=2.4;
   caster.shadow.camera.top=2.4; caster.shadow.camera.bottom=-2.4;
