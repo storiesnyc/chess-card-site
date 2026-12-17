@@ -137,61 +137,46 @@ Secret Rares are full art versions of eight cards already in the core set,
 and Monochromes are versions of those same eight. That mapping is `CHAINS`
 in the JS. Monochromes are one of each per print run.
 
-**Known conflict:** the printed cards say **#15 = e4** and **#16 = d4**;
-the owner's checklist has them the other way round. The site follows the
-printed cards. Worth resolving before the next print run.
+**Known conflict:** the printed cards and the print production file
+(`common (1).pdf`, pages 15 and 16) say **#15 = e4** and **#16 = d4**;
+the printed First Edition Checklist booklet (page 7) has them the other
+way round. The site follows the cards. Worth fixing in the booklet before
+the next print run.
 
 ---
 
 ## index.html layout
 
-- Inline `<style>` at the top. CSS custom properties in `:root` hold the
-  palette. **The design follows the First Edition Checklist**, not the pack
-  poster styling the site started with: off white stock, hairline rules,
-  soft shadows, rounded corners, sentence case headings, and Inter as the
-  single family for headings and body. Two motifs carry the print pieces
-  across: the red to amber gradient rule that closes every checklist content
-  page (`.rulebar`, `--band-grad`), and the halftone dot field from the pack
-  and box fronts.
-- Rarity has one colour set, sampled from the glyph strip on checklist page
-  5, used for the ladder glyphs, board squares, tier bars and chain steps:
-  Pawn `--pawn` cyan, Knight `--knight` periwinkle, Rook `--rook` light
-  blue, Queen `--queen` blue, King `--king` purple. `--pawn-lt/-dk` and
-  `--knight-lt/-dk` are the dropped back tints the board needs so card
-  numbers stay readable. `--cream`, `--yellow`, `--blue` and `--magenta`
-  survive only as aliases so older rules keep resolving.
-- `#gate`: full-screen 3D booster pack. Drag sideways to spin, drag down to
-  tear open. `boot()` builds it; `EXIT_MS` is the whole tear sequence
-  length. The pack front and back are real print artwork; eight card planes
-  sit inside it.
-  - Everything is derived from real millimetres. The bag is 70x130mm at
-    `W=1.0`, so a world unit is 70mm and the cards must be `W*63/70` wide.
-    `BULGE` is half the pack's thickness, about 4mm for eight cards.
-  - The camera is locked for the whole tear. Do not add a dolly: a card is a
-    fixed object and must not change on-screen size while it is visible.
-  - The tear strip is the left edge, so cards may only leave that way. The
-    stack never slides relative to the pack; framing moves the whole `group`
-    so a card can never appear past the sealed side.
-  - Panels are printed outside, bare foil inside. The lining comes from
-    `gl_FrontFacing` in the fragment shader, not extra meshes.
-  - `packBody` is the front flap, `packLining` the far wall. They must stay
-    separate: parented together, the wall rides the flap forward and crosses
-    in front of the cards.
-- `#site`: the page. Sections are full-bleed `.band` wrappers with a
-  `.wrap` inside. Do not put horizontal padding in a `padding` shorthand on
-  `.band`, `.hero` or `.foot`: they share elements with `.wrap` and will
-  silently zero its side padding.
-- `var CARDS` is the 80-card dataset:
-  `[number, name, categoryLabel, description, hasArt]`. The board, the
-  variations list and the Monochrome strip render from it.
-- Section order is hero, board, rarity, variations, Monochromes, shop, art.
-  The board sits directly under the hero because the owner moved it there on
-  2026-08-15; it is the card list, so it leads.
-- **The filterable "First Edition Checklist" grid was removed** on
-  2026-08-15: the board already covers the card list. Its JavaScript is
-  still in the file, guarded by `if(!grid) return;`, so it is inert but dead.
-  If the grid is not coming back, that block and `.filt`, `.grid`, `.card`
-  and `.detail` in the CSS can all go.
+Redesigned 2026-12-17 from the owner's implementation brief: an
+editorial home plus a collector's catalog. Still one static file, no
+build step for the page itself.
+
+- **Shop links.** Every Shop action points at exactly
+  `https://chess-trading-cards.myshopify.com/`. Each one carries
+  `data-shop-link`, the script constant `SHOP_URL` re-points them on load,
+  and `tools/check_site.py` fails if any drifts or if any other Shopify,
+  cart or checkout address appears. No on-site cart, prices or product
+  pages.
+- **Card data.** `data/cards.json` is the one reviewed source for all 80
+  cards (sequence, printed fraction, title, rarity, category, text, image,
+  variant family). After editing it run `python3 tools/build_catalog.py`,
+  which rewrites only the regions between the `catalog`, `families`,
+  `chase` and `data` marker comments. Then run `python3 tools/check_site.py`.
+- **Sections:** header (Cards, Rarity, The Art, Shop), hero, facts strip,
+  01 catalog (`#cards`: search by name or number, rarity filter, List and
+  optional Board #1-64 view, card details dialog with an identification
+  summary), 02 rarity, 03 variant families, 04 Monochromes, 05 art and
+  makers (`#art`), 06 identify your card, the optional pack, shop close,
+  footer.
+- **Palette:** paper `--paper`, ink `--ink`, coral `--coral` for Shop only,
+  cobalt and yellow as small accents. Rarity colours are never the only
+  signal: badges always name the tier.
+- **The pack (`#gate`) is optional now.** It no longer blocks the site on
+  arrival. The "Open a pack" button loads three.js on demand and shows it;
+  Skip or Escape closes it and returns focus. A torn pack reopens by
+  reloading. Everything in the 3D notes above still applies to `boot()`.
+- Card tiles are in the HTML, so the catalog reads and indexes without
+  JavaScript; the script only filters and opens details.
 
 ---
 

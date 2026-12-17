@@ -1,788 +1,910 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Trading Cards &middot; Chess deserves better collectibles</title>
-<meta name="description" content="Collectible cards that celebrate the tradition, culture, moments, and ideas that make chess unforgettable. First Edition: 32 Commons, 19 Uncommons, 13 Rares, 8 Secret Rares, and 8 Monochromes.">
+<title>Chess Trading Cards &middot; 2026 First Edition</title>
+<meta name="description" content="Hand-illustrated chess trading cards. Eight cards per pack, a 64-card core set and 16 numbered chase variants, illustrated by stinmaster (Austin McDonald). Browse all 80 numbered cards.">
+<link rel="icon" href="pack-front-560.webp" type="image/webp">
+<link rel="canonical" href="https://chesstradingcard.com/">
+<meta property="og:title" content="Chess Trading Cards &middot; 2026 First Edition">
+<meta property="og:description" content="Chess deserves better collectibles. Browse all 80 numbered cards of the First Edition.">
+<meta property="og:url" content="https://chesstradingcard.com/">
+<meta property="og:image" content="https://chesstradingcard.com/pack-front.png">
+<meta name="shop-url" content="https://chess-trading-cards.myshopify.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Inter: the checklist and the box are set in a neo-grotesque, one family
-     across headings and body, with bold italic for emphasis -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="pack-front-560.webp" type="image/webp">
 
 <style>
+/* =====================================================================
+   DESIGN: a collector's field guide with the energy of an art zine.
+   Warm paper, near-black ink, one coral for the Shop action, cobalt and
+   yellow only as small accents sampled from the pack. The cards are the
+   colour; the page stays quiet around them. Inter carries everything:
+   heavy and tight for headlines, regular for reading. Numbers and
+   taxonomy are set in the system monospace.
+   Writing rules for this file live in CLAUDE.md: no em dashes, no
+   periods on titles, no invented marketing copy.
+   ===================================================================== */
 :root{
-  /* Sampled from the First Edition Checklist scans and the box artwork. The
-     checklist is a paper document: off white stock, hairline rules, one
-     neo-grotesque, and a red to amber gradient bar along the foot of every
-     content page. The site follows it rather than the old poster styling. */
-  --paper:#F7F7F7; --panel:#FFFFFF; --sunk:#EFF0F2;
-  --ink:#111315; --ink-soft:#2A2E33; --grey:#5F656D; --line:#E2E4E7;
-  --red:#FF5241; --red-2:#E63A28; --orange:#FF9233; --amber:#FFBF18;
-  /* the gradient bar off the bottom of each checklist page */
-  --band-grad:linear-gradient(90deg,#FF684D 0%,#FF7C41 22%,#FF9233 46%,#FFA925 72%,#FFBF18 100%);
-  /* the five rarity glyph colours from checklist page 5 */
-  --pawn:#54CCE4; --knight:#849CFC; --rook:#78CCFC; --queen:#4884C0; --king:#6048C0;
-  /* board tints: the same hues, dropped back so card numbers stay readable */
-  --pawn-lt:#DFF3F9; --pawn-dk:#C8E9F3;
-  --knight-lt:#E4E8FE; --knight-dk:#D2D9FC;
-  --holo:linear-gradient(135deg,#78CCFC 0%,#849CFC 26%,#C9A6F0 52%,#7FE0C0 74%,#78CCFC 100%);
-  /* aliases kept so older rules and inline styles keep resolving */
-  --cream:var(--paper); --cream-2:var(--sunk);
-  --yellow:var(--amber); --yellow-2:#E8AC10;
-  --blue:var(--queen); --magenta:var(--king);
-  --f-display:"Inter",system-ui,-apple-system,"Helvetica Neue",sans-serif;
-  --f-body:"Inter",system-ui,-apple-system,"Helvetica Neue",sans-serif;
-  --pad:clamp(18px,5vw,56px); --maxw:1120px;
-  --bd:1px; --pop:0px; --r:12px; --r-sm:8px;
-  --sh:0 1px 2px rgba(17,19,21,.05),0 6px 20px rgba(17,19,21,.07);
-  --sh-lift:0 2px 6px rgba(17,19,21,.07),0 16px 40px rgba(17,19,21,.11);
+  --paper:#F5F1E9; --panel:#FFFDF8; --sunk:#ECE5D7;
+  --ink:#171716; --ink-2:#3A3631; --muted:#5E574E; --rule:#D9CFBD;
+  --coral:#F04F43; --coral-2:#D83A2E;
+  --cobalt:#1F5FD1; --yellow:#FFD21F;
+  /* rarity colours, sampled from the glyph strip on checklist page 5.
+     Never the only signal: every badge also names the tier. */
+  --pawn:#2FA9C4; --knight:#6C7FE8; --rook:#3E9BD9; --queen:#3F6FAE; --king:#5B42B8;
+  --f-body:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --pad:clamp(18px,4.5vw,56px); --maxw:1200px; --r:10px;
 }
 *{box-sizing:border-box}
+html{scroll-padding-top:84px}
 html,body{margin:0;padding:0}
 html.is-locked,html.is-locked body{overflow:hidden;height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  font-feature-settings:"cv05" 1,"cv08" 1}
-/* the checklist is printed on a lightly textured stock. One tiny inline SVG
-   grain, tiled, rather than an image request */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E")}
-#gate,#site{position:relative;z-index:1}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--queen);outline-offset:3px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-/* the checklist sets even its small print in sentence case, so no caps here */
-.data{font-weight:500;font-size:13px;letter-spacing:0;color:inherit}
+.mono{font-family:var(--f-mono);font-size:13px;letter-spacing:.02em}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;
+  padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:12px}
+/* a faint halftone used only outside artwork */
+.dots{background-image:radial-gradient(rgba(23,23,22,.10) 22%,transparent 24%);background-size:12px 12px}
 
-/* ============== GATE ============== */
-/* An entry overlay, not a section of the page. Laid out in the document flow
-   it added a viewport of height above the header, so once you were on the
-   site you could scroll back up into dead space. Fixed, it never contributes
-   to the scroll at all and the header is the top of the document. */
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:12px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);
+  color:var(--ink);font:700 16px/1.2 var(--f-body);text-decoration:none;cursor:pointer;
+  transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px);background:#fff}
+.btn--shop{background:var(--coral);border-color:var(--ink);color:var(--ink)}
+.btn--shop:hover{background:#FF6A5F}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--ink:hover{background:#000}
+.btn--quiet{border-color:var(--rule);background:transparent;font-weight:600}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(245,241,233,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{font-weight:900;font-size:18px;letter-spacing:-.03em;text-decoration:none;margin-right:auto;
+  display:flex;align-items:center;gap:10px}
+.brand-glyph{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;
+  background:var(--ink);color:var(--yellow);font-size:19px;line-height:1}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--ink-2)}
+.nav a:hover{background:var(--sunk);color:var(--ink)}
+.nav .btn--shop{color:var(--ink);padding:10px 20px;min-height:44px;margin-left:6px}
+.menu-btn{display:none;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);
+  background:transparent;font:700 15px var(--f-body);color:var(--ink);cursor:pointer}
+.shop-mobile{display:none}
+@media(max-width:760px){
+  .brand{font-size:16px;white-space:nowrap;gap:8px}
+  .brand-glyph{display:none}
+  .top-in{gap:10px}
+  .eyebrow span+span::before{margin-right:10px}
+  .menu-btn,.shop-mobile{display:inline-flex}
+  .shop-mobile{min-height:44px;padding:8px 18px}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    gap:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px var(--pad) 16px}
+  .nav.is-open{display:flex}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--rule);border-radius:0;font-size:17px}
+  .nav .btn--shop{display:none}
+}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:end;margin-bottom:40px}
+.sec-no{grid-row:span 2;font:900 clamp(64px,9vw,120px)/.8 var(--f-body);letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:2px var(--ink)}
+.sec h2{margin:0;font-weight:900;font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.035em}
+.sec-lede{margin:0;max-width:60ch;color:var(--ink-2)}
+@media(max-width:600px){.sec-head{grid-template-columns:1fr}.sec-no{grid-row:auto;font-size:56px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,88px) 0 clamp(48px,7vw,96px)}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr}}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 20px;color:var(--muted)}
+.eyebrow span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--coral);margin-right:16px;vertical-align:middle}
+.hero h1{margin:0 0 20px;font-weight:900;font-size:clamp(46px,7.4vw,96px);line-height:.92;
+  letter-spacing:-.045em;max-width:11ch;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.hero-sub{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:34ch;margin:0 0 28px;color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{position:relative;display:flex;align-items:flex-end;justify-content:center;
+  min-height:clamp(360px,44vw,560px)}
+.hero-art .halo{position:absolute;inset:6% 2% 0;border-radius:24px}
+.hero-pack{position:relative;z-index:1;width:min(46%,250px);border-radius:10px;
+  box-shadow:0 2px 0 rgba(0,0,0,.6),0 24px 50px rgba(23,23,22,.28);transform:rotate(-6deg) translateX(18%)}
+.hero-card{position:relative;z-index:2;width:min(52%,290px);border-radius:12px;
+  box-shadow:0 2px 0 rgba(0,0,0,.6),0 28px 56px rgba(23,23,22,.32);transform:rotate(4deg) translate(-6%,4%)}
+.hero-card-sm{position:absolute;z-index:0;width:min(34%,190px);right:2%;top:4%;border-radius:10px;
+  transform:rotate(12deg);box-shadow:0 16px 32px rgba(23,23,22,.22)}
+.hero-cap{position:absolute;z-index:3;right:0;bottom:-14px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:8px;padding:6px 10px;color:var(--muted)}
+
+/* ---------- facts ---------- */
+.facts{background:var(--ink);color:var(--paper)}
+.facts ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px}
+.facts li{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--yellow);padding-left:14px}
+.facts b{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.facts span{font-size:14px;color:#D8D0C2}
+.facts a{color:var(--yellow)}
+@media(max-width:820px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- catalog ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin-bottom:22px;
+  padding:18px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 260px;min-width:0}
+.field label,.fs legend{font-weight:700;font-size:14px}
+.field input{min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;
+  font:500 16px var(--f-body);background:#fff;color:var(--ink);width:100%}
+.fs{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;
+  border:1.5px solid var(--rule);background:#fff;font-weight:600;font-size:14px}
+.chip input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:2px}
+.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
+.status p{margin:0;color:var(--muted)}
+.cat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:28px;
+  border-top:1px solid var(--rule)}
+.cat li{border-bottom:1px solid var(--rule)}
+.cat li[hidden]{display:none}
+.tile{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:10px 6px;border:0;background:none;
+  text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:8px}
+.tile:hover{background:var(--panel)}
+.thumb{flex:none;display:grid;place-items:center;width:46px;aspect-ratio:399/544;border-radius:5px;overflow:hidden;
+  border:1.5px solid var(--ink);font-size:22px;line-height:1;color:#fff}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb--none{border-style:dashed}
+.t-common{background:var(--pawn)} .t-uncommon{background:var(--knight)} .t-rare{background:var(--rook)}
+.t-secret{background:var(--queen)} .t-mono{background:var(--king)}
+.no{color:var(--muted);font-size:12.5px}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.cat-label{font-size:13px;color:var(--muted)}
+.cat-note{margin:0 0 14px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.cat-note .thumb{width:22px;font-size:12px}
+/* the larger plate used in the card dialog for cards with no art online */
+.face{position:relative;display:block;width:100%;aspect-ratio:399/544;border-radius:9px;overflow:hidden;
+  border:1.5px solid var(--ink);background:var(--panel)}
+.face img{display:block;width:100%;height:100%;object-fit:contain}
+.plate{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:16px;background:var(--panel)}
+.plate-no{font:900 64px/.9 var(--f-body);letter-spacing:-.05em}
+.plate-no small{font-size:.38em;letter-spacing:0;font-weight:700;color:var(--muted)}
+.plate-title{font-weight:800;font-size:18px;line-height:1.2}
+.plate-note{color:var(--muted);font-size:12px}
+.plate-bar{position:absolute;left:0;right:0;top:0;height:8px}
+.meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.meta b{font-size:16px;line-height:1.25}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;color:var(--ink-2)}
+.badge i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;color:#fff;font-size:13px}
+.b-common i{background:var(--pawn)} .b-uncommon i{background:var(--knight)} .b-rare i{background:var(--rook)}
+.b-secret i{background:var(--queen)} .b-mono i{background:var(--king)}
+.bar-common{background:var(--pawn)} .bar-uncommon{background:var(--knight)} .bar-rare{background:var(--rook)}
+.bar-secret{background:var(--queen)} .bar-mono{background:var(--king)}
+.empty{padding:40px 20px;text-align:center;border:1.5px dashed var(--rule);border-radius:var(--r)}
+.empty p{margin:0 0 14px}
+/* board view: #1-64 on an 8x8, coordinates printed in each square */
+.board-wrap{max-width:720px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.sq{position:relative;aspect-ratio:1;border:0;padding:4px;font:inherit;cursor:pointer;color:var(--ink);
+  display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.sq.l{background:#F2E9D6} .sq.d{background:#CDBB98}
+.sq .n{font-weight:900;font-size:clamp(13px,2.4vw,22px);letter-spacing:-.03em}
+.sq .c{font-family:var(--f-mono);font-size:10px;opacity:.75}
+.sq.dim{opacity:.25}
+.sq:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px;z-index:1}
+.board-legend{margin:12px 0 0;color:var(--muted);font-size:14px}
+
+/* ---------- card dialog ---------- */
+dialog.card-dlg{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);border:2px solid var(--ink);
+  border-radius:14px;padding:0;background:var(--panel);color:var(--ink)}
+dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
+.dlg-in{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;padding:28px}
+@media(max-width:700px){.dlg-in{grid-template-columns:1fr;padding:20px}}
+.dlg-face{width:100%}
+.dlg-in h3{margin:0 0 6px;font-weight:900;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.05}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0}
+.dl dt{color:var(--muted);font-size:14px}
+.dl dd{margin:0;font-weight:600;font-size:15px}
+.idbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--sunk);border-radius:8px;padding:12px}
+.idbox code{font-family:var(--f-mono);font-size:13px;flex:1 1 260px}
+.dlg-close{position:absolute;top:10px;right:10px;min-height:44px;min-width:44px}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* ---------- rarity ---------- */
+.tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+.tier-g{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;color:#fff;font-size:28px;line-height:1}
+.tier h3{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.tier p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.tier .spec{font-size:13px;color:var(--muted)}
+.over{margin:26px 0 0;padding:18px 20px;border-left:4px solid var(--yellow);background:var(--panel);border-radius:0 8px 8px 0;max-width:70ch}
+.pack-line{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;align-items:baseline}
+.pack-line b{font-size:26px;font-weight:900;margin-right:4px}
+
+/* ---------- variants ---------- */
+.fams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.fams{grid-template-columns:1fr}}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 8px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:var(--r);padding:14px 16px}
+.fam strong{grid-column:1/-1;font-size:17px}
+.fam .step{justify-content:center;padding:8px 6px;font-size:13.5px}
+.step{min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;
+  font:600 14px var(--f-body);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.step:hover{background:var(--sunk)}
+.arrow{color:var(--muted)}
+
+/* ---------- chase (dark) ---------- */
+.chase{background:var(--ink);color:var(--paper);border-top:0}
+.chase .sec-no{-webkit-text-stroke-color:var(--paper)}
+.chase .sec-lede{color:#D8D0C2}
+.chase-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.chase-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chase-row figure{margin:0}
+.chase-row img{display:block;width:100%;border-radius:10px}
+.chase-row figcaption{margin-top:8px;font-weight:700;font-size:15px}
+.chase-row figcaption span{font-family:var(--f-mono);font-weight:400;color:#BDB4A6;margin-left:6px}
+
+/* ---------- art + story ---------- */
+.art-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.art-grid{grid-template-columns:1fr}}
+.art-grid p{margin:0 0 18px;max-width:58ch}
+.art-grid h3{margin:28px 0 8px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.noai{background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:28px}
+.noai p{margin:0}
+.noai .big{font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+.credits{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.credits dt{color:var(--muted);font-size:14px}
+.credits dd{margin:0;font-weight:700}
+
+/* ---------- identify ---------- */
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:860px){.id-grid{grid-template-columns:1fr}}
+.id-card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:22px}
+.id-card h3{margin:0 0 10px;font-size:20px;font-weight:900}
+.id-card p{margin:0 0 12px}
+.fmt{font-family:var(--f-mono);font-size:14px;background:var(--sunk);padding:12px;border-radius:8px;overflow-wrap:anywhere}
+
+/* ---------- pack opening panel ---------- */
+.pack-panel{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;justify-content:space-between;
+  background:var(--yellow);border:2px solid var(--ink);border-radius:14px;padding:24px 28px}
+.pack-panel p{margin:0;font-weight:700;font-size:18px}
+
+/* ---------- shop close + footer ---------- */
+.close{background:var(--coral);border-top:2px solid var(--ink);padding:clamp(56px,8vw,104px) 0}
+.close-in{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:700px){.close-in{grid-template-columns:1fr}}
+.close img{width:min(220px,50vw);border-radius:10px;transform:rotate(-4deg);box-shadow:0 2px 0 #000,0 20px 40px rgba(0,0,0,.25)}
+.close h2{margin:0 0 18px;font-weight:900;font-size:clamp(36px,5.4vw,68px);line-height:.95;letter-spacing:-.04em;max-width:13ch}
+.close .btn--ink{color:var(--paper)}
+.foot{background:var(--ink);color:#D8D0C2;padding:48px 0 40px;font-size:15px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--paper);text-decoration:none;font-weight:600;display:inline-block;padding:10px 0}
+.foot a:hover{color:var(--yellow)}
+.foot p{margin:0}
+
+/* ============== PACK OPENING (optional overlay) ============== */
 #gate{position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--paper)}
-/* the halftone field carries over from the pack and box front */
 #gate::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(var(--red) 21%,transparent 23%);background-size:16px 16px;
+  background-image:radial-gradient(var(--coral) 21%,transparent 23%);background-size:16px 16px;
   -webkit-mask-image:radial-gradient(78% 62% at 50% 42%,#000 0%,transparent 72%);
   mask-image:radial-gradient(78% 62% at 50% 42%,#000 0%,transparent 72%);opacity:.30}
 #gate.is-skipped{display:none}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;
-  touch-action:none;cursor:grab;z-index:1}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:1}
 #gl:active{cursor:grabbing}
-.gate-mark{position:absolute;top:var(--pad);left:var(--pad);font-family:var(--f-display);
-  font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink);z-index:3;
-  pointer-events:none}
-.gate-skip{position:absolute;top:var(--pad);right:var(--pad);font-family:var(--f-body);
-  font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--grey);
-  background:none;border:0;cursor:pointer;padding:6px;z-index:3}
-.gate-skip:hover{color:var(--red-2)}
+.gate-mark{position:absolute;top:var(--pad);left:var(--pad);font-weight:900;font-size:14px;z-index:3;pointer-events:none}
+.gate-skip{position:absolute;top:calc(var(--pad) - 10px);right:var(--pad);z-index:3}
 .cue{position:absolute;left:50%;bottom:calc(var(--pad) + 4px);transform:translateX(-50%);
-  font-weight:600;font-size:12px;letter-spacing:.02em;color:var(--ink);
-  background:var(--panel);border:var(--bd) solid var(--line);border-radius:999px;padding:10px 18px;
-  box-shadow:var(--sh);white-space:nowrap;z-index:3;pointer-events:none;transition:opacity .5s ease}
+  font-weight:600;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);
+  border-radius:999px;padding:10px 18px;white-space:nowrap;z-index:3;pointer-events:none;transition:opacity .5s ease}
 .flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
   background:radial-gradient(58% 46% at 50% 48%,#FFF0CE 0%,rgba(255,240,206,0) 72%);
   mix-blend-mode:screen;transition:opacity .55s ease}
-.veil{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
-  background:var(--paper);transition:opacity .45s ease}
+.veil{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:var(--paper);transition:opacity .45s ease}
 
-/* ============== SHELL ============== */
-#site{opacity:0;transition:opacity .7s ease}
-#site.is-in{opacity:1}
-.topbar{position:sticky;top:0;z-index:60;background:rgba(247,247,247,.88);
-  backdrop-filter:saturate(1.6) blur(10px);border-bottom:var(--bd) solid var(--line)}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{font-family:var(--f-display);font-size:16px;font-weight:800;letter-spacing:-.02em}
-.brand em{font-style:normal;color:var(--red-2)}
-.topbar-links{display:flex;gap:22px;align-items:center}
-.topbar-links a{font-weight:500;font-size:14px;letter-spacing:-.005em;color:var(--grey)}
-.topbar-links a:hover{color:var(--ink)}
-.link-buy{background:var(--red);color:#fff;border:0;border-radius:999px;
-  padding:9px 18px;font-weight:600;box-shadow:var(--sh)}
-.link-buy:hover{color:#fff!important;background:var(--red-2)}
-/* an action rather than a section anchor, so it is outlined instead of solid
-   and stays on small screens where the anchors collapse away */
-.link-pack{font-family:inherit;font-weight:600;font-size:14px;letter-spacing:-.005em;
-  color:var(--ink);background:var(--panel);border:var(--bd) solid var(--line);
-  border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:var(--sh);
-  transition:border-color .15s ease,color .15s ease}
-.link-pack:hover{border-color:var(--ink);color:var(--ink)}
-.topbar-sep{width:1px;height:18px;background:var(--line)}
-@media(max-width:1100px){.topbar-links{gap:16px}.topbar-links a{font-size:13px}}
-@media(max-width:820px){.topbar-links a:not(.link-buy),.topbar-sep{display:none}}
-/* Opening the pack is the whole front door, so the way back to it has to
-   survive on a phone. It shortens to "Reopen" rather than disappearing, and
-   the bar tightens around it so the brand still fits on one line. */
-@media(max-width:560px){
-  .link-pack-long{display:none}
-  .brand{font-size:14px;white-space:nowrap}
-  .topbar-links{gap:10px}
-  .link-pack,.link-buy{padding:8px 13px;font-size:13px}
-}
-
-/* ============== BUTTONS / CHIPS ============== */
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;
-  letter-spacing:-.005em;padding:14px 24px;border:var(--bd) solid var(--line);border-radius:999px;
-  background:var(--panel);color:var(--ink);box-shadow:var(--sh);
-  cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--sh-lift)}
-.btn--red{background:var(--red);color:#fff;border-color:transparent}
-.btn--red:hover{background:var(--red-2)}
-.btn--blue{background:var(--queen);color:#fff;border-color:transparent}
-
-/* the checklist's page foot: a full bleed red to amber gradient rule */
-.rulebar{height:6px;background:var(--band-grad)}
-
-/* ============== HERO ============== */
-.hero{position:relative;overflow:hidden;padding-top:clamp(56px,9vh,110px);
-  padding-bottom:clamp(52px,7vh,88px)}
-/* The halftone wash that used to sit here was decoration competing with the
-   thing it decorated. The cards carry the hero now, so the field is gone. */
-.hero .wrap{position:relative;z-index:1}
-.hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,64px);
-  align-items:center}
-@media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:8px}}
-.hero-copy{min-width:0}
-/* three Monochromes fanned, front card warmest so it advances */
-.hero-art{position:relative;min-width:0;height:clamp(300px,40vw,460px)}
-.hero-art img{position:absolute;top:50%;left:50%;width:min(48%,208px);height:auto;
-  border-radius:10px;background:var(--panel);
-  box-shadow:0 20px 48px rgba(17,19,21,.24),0 2px 6px rgba(17,19,21,.10)}
-.hero-art img:nth-child(1){transform:translate(-98%,-54%) rotate(-11deg)}
-.hero-art img:nth-child(2){transform:translate(-50%,-50%) rotate(-2deg)}
-.hero-art img:nth-child(3){transform:translate(-2%,-44%) rotate(9deg)}
-@media(max-width:900px){
-  .hero-art{height:clamp(260px,64vw,360px);margin-top:36px}
-  .hero-art img{width:min(42%,190px)}
-}
-.hero h1{font-family:var(--f-display);font-size:clamp(38px,6vw,68px);line-height:1.03;
-  font-weight:800;letter-spacing:-.035em;margin:0 0 20px;max-width:15ch}
-.hero h1 em{font-style:normal;color:var(--red-2)}
-.lede{font-size:clamp(17px,2.1vw,20px);line-height:1.55;font-weight:400;color:var(--ink-soft);
-  max-width:48ch;margin:0 0 32px}
-.actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
-.tally{display:grid;grid-template-columns:repeat(3,auto);gap:0;border:var(--bd) solid var(--line);
-  border-radius:var(--r);overflow:hidden;background:var(--panel);box-shadow:var(--sh);
-  width:fit-content;max-width:100%}
-.tally div{padding:18px 26px;border-right:var(--bd) solid var(--line)}
-.tally div:last-child{border-right:0}
-.tally b{display:block;font-family:var(--f-display);font-weight:800;letter-spacing:-.03em;
-  font-size:clamp(26px,4vw,38px);line-height:1.1}
-.tally span{font-weight:500;font-size:12px;color:var(--grey)}
-@media(max-width:560px){.tally{grid-template-columns:1fr}
-  .tally div{border-right:0;border-bottom:var(--bd) solid var(--line)}
-  .tally div:last-child{border-bottom:0}}
-
-/* ============== BANDS ============== */
-.band{position:relative;padding-top:clamp(56px,7vh,92px);padding-bottom:clamp(56px,7vh,92px);
-  border-top:var(--bd) solid var(--line)}
-/* the topbar is sticky, so anchored sections must clear it */
-section[id]{scroll-margin-top:76px}
-.band--yellow{background:linear-gradient(180deg,#FFF8E6 0%,var(--paper) 100%);border-top-color:transparent}
-.band--blue{background:linear-gradient(180deg,#EEF3FB 0%,var(--paper) 100%);border-top-color:transparent}
-.band--ink{background:var(--ink);color:#E9EBEE;border-top-color:transparent}
-.band--ink .band-head p{color:#A9B0B8}
-.band-head{margin-bottom:40px;max-width:64ch}
-.band-head h2{font-family:var(--f-display);font-size:clamp(26px,3.6vw,40px);line-height:1.12;
-  font-weight:800;letter-spacing:-.03em;margin:0 0 12px}
-.band-head p{font-size:17px;font-weight:400;color:var(--grey);margin:0;max-width:56ch}
-.band-head p + p{margin-top:14px}
-
-/* ============== RARITY LADDER ============== */
-.ladder{border:var(--bd) solid var(--line);border-radius:var(--r);overflow:hidden;
-  background:var(--panel);box-shadow:var(--sh)}
-.rung{display:grid;grid-template-columns:64px 1fr 118px minmax(250px,1.5fr);gap:20px;align-items:center;
-  padding:18px 22px;border-bottom:var(--bd) solid var(--line)}
-.rung:last-child{border-bottom:0}
-.glyph{width:52px;height:52px;display:grid;place-items:center;font-size:30px;line-height:1;
-  border-radius:var(--r-sm);color:#fff}
-.g-common{background:var(--pawn)} .g-uncommon{background:var(--knight)}
-.g-rare{background:var(--rook)}
-.g-secret{background:var(--queen)}
-.g-mono{background:var(--king)}
-.rung h3{font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:-.015em;margin:0 0 2px}
-.rung .who{font-weight:500;font-size:13px;color:var(--grey)}
-.rung .rng{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.01em}
-.rung .rng small{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;
-  letter-spacing:0;text-transform:none;color:var(--grey)}
-.rung .treat{font-size:14px;font-weight:400;line-height:1.45;color:var(--grey)}
-@media(max-width:780px){
-  .rung{grid-template-columns:52px 1fr;gap:16px}
-  .rung .rng,.rung .treat{grid-column:2}
-  .rung .rng{margin-top:4px}
-}
-
-/* ============== BOARD ============== */
-/* the board stands on its own, capped so it doesn't sprawl on wide screens */
-.board-only{max-width:660px}
-.board-frame{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:8px}
-.ranks,.files{display:grid;font-weight:500;font-size:11px;color:var(--grey)}
-.ranks{grid-template-rows:repeat(8,1fr);align-items:center;justify-items:center;width:16px}
-.files{grid-column:2;grid-template-columns:repeat(8,1fr);justify-items:center;padding-top:2px}
-/* The rows must be declared, not implied. Left implicit they are auto sized,
-   so their height comes from the squares' content, and below 640px the card
-   number is hidden and the padding is zero: no content, no height. Safari
-   collapses the whole board to nothing on a phone. Explicit 1fr rows take
-   their height from the container's aspect-ratio instead. */
-.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
-  aspect-ratio:1;
-  border:var(--bd) solid var(--line);border-radius:var(--r);overflow:hidden;
-  box-shadow:var(--sh);background:var(--line)}
-.sq{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;padding:5px 0 0 5px;
-  transition:transform .16s ease,filter .16s ease}
-.sq .num{font-weight:600;font-size:9px;line-height:1;color:rgba(17,19,21,.42)}
-.sq--common.sq--lt{background:var(--pawn-lt)} .sq--common.sq--dk{background:var(--pawn-dk)}
-.sq--uncommon.sq--lt{background:var(--knight-lt)} .sq--uncommon.sq--dk{background:var(--knight-dk)}
-.sq--rare{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.22)),
-  linear-gradient(var(--a,135deg),var(--c1),var(--c2) 52%,var(--c3))}
-/* the eight cards that also have Secret Rare and Monochrome versions */
-.sq--promo::after{content:"♛";position:absolute;right:6%;bottom:4%;font-size:min(2.4vw,17px);
-  line-height:1;color:var(--king)}
-.sq--promo{box-shadow:inset 0 0 0 2px var(--king)}
-/* the clicked square holds the readout, so it has to stay legible while the
-   rest of the board dims and it must outrank the promo ring */
-.sq--pinned{box-shadow:inset 0 0 0 3px var(--ink);z-index:3}
-@media(hover:hover){
-  .board:hover .sq{filter:saturate(.45) brightness(.97)}
-  .board .sq:hover{filter:none;transform:scale(1.08);z-index:2;box-shadow:0 0 0 2px var(--ink)}
-  .board:hover .sq--pinned{filter:none}
-}
-@media(max-width:640px){.sq .num{display:none}.sq{padding:0}}
-.readout{display:flex;align-items:center;gap:10px;margin-top:18px;min-height:26px;flex-wrap:wrap;
-  font-weight:500;font-size:14px;color:var(--grey)}
-.readout b{background:var(--ink);color:#fff;padding:4px 10px;border-radius:999px;
-  font-weight:600;font-size:12px}
-.readout .sep{opacity:.35}
-.readout .note{flex-basis:100%;font-weight:400;font-size:14px;line-height:1.5;max-width:60ch}
-.detail .note{margin-top:12px;font-size:14px;font-weight:400;line-height:1.5;max-width:54ch}
-.half{margin-top:16px;font-size:14px;font-weight:400;color:var(--grey);max-width:52ch}
-
-/* ============== VARIATIONS ============== */
-.promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:760px){.promo-grid{grid-template-columns:1fr}}
-.chain{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
-  background:var(--panel);border:var(--bd) solid var(--line);border-radius:var(--r);
-  padding:15px 18px;box-shadow:var(--sh)}
-.chain b{font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:-.015em}
-.steps{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px}
-.steps i{font-style:normal;padding:5px 9px;border-radius:999px;background:var(--sunk)}
-.steps i.s2{background:var(--holo);background-size:200% 200%}
-.steps i.s3{background:var(--king);color:#fff}
-.steps em{font-style:normal;opacity:.4}
-
-/* ============== MONOCHROME SHOWCASE ============== */
-.mono-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media(max-width:820px){.mono-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mono-strip figure{margin:0}
-.mono-strip img{display:block;width:100%;height:auto;border-radius:var(--r-sm);
-  box-shadow:0 6px 22px rgba(0,0,0,.35)}
-.mono-strip figcaption{margin-top:10px;font-weight:600;font-size:13px;color:#E9EBEE}
-.mono-strip figcaption span{color:#868D95;font-weight:500}
-
-/* ============== SHOP ============== */
-.storelink{margin-bottom:28px}
-.storelink .btn{font-size:16px;padding:17px 30px}
-.odds{margin-top:26px;background:var(--panel);border:var(--bd) solid var(--line);
-  border-radius:var(--r);padding:22px 24px;box-shadow:var(--sh)}
-.odds h3{font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:-.015em;
-  margin:0 0 14px;color:var(--ink)}
-.odds ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px 30px}
-.odds li{font-weight:500;font-size:14px;color:var(--grey)}
-.odds li b{font-family:var(--f-display);font-weight:800;font-size:19px;color:var(--ink);
-  letter-spacing:-.02em;margin-right:7px}
-.odds .fine{margin:14px 0 0;font-size:13px;font-weight:400;color:var(--grey);max-width:60ch}
-
-/* ============== ART ============== */
-.art-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:start}
-@media(max-width:820px){.art-layout{grid-template-columns:1fr}}
-.art-copy p{font-size:17px;line-height:1.6;margin:0 0 18px;color:var(--ink-soft);max-width:46ch}
-.sheet{background:var(--ink);border-radius:var(--r);padding:clamp(24px,3.2vw,36px);
-  box-shadow:var(--sh);position:relative;overflow:hidden}
-.sheet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--band-grad)}
-.sheet .big{font-family:var(--f-display);font-size:clamp(23px,3.2vw,34px);line-height:1.14;
-  font-weight:800;letter-spacing:-.03em;margin:0 0 18px;color:#fff}
-.sheet .big mark{background:none;color:var(--amber)}
-.sheet p{font-size:15px;line-height:1.6;margin:0;font-weight:400;color:#A9B0B8}
-.credits{margin-top:28px;border-top:var(--bd) solid var(--line)}
-.credit{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:14px 0;
-  border-bottom:var(--bd) solid var(--line);align-items:baseline}
-.credit dt{font-weight:500;font-size:12px;color:var(--grey)}
-.credit dd{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.015em;margin:0}
-.credit dd span{font-family:var(--f-body);font-weight:400;color:var(--grey)}
-/* the Kickstarter note closes out the art copy, so it sits inside that column
-   and reads as its last paragraph rather than as a slab under the layout */
-.origin{margin:22px 0 18px;max-width:46ch}
-.origin h3{font-family:var(--f-display);font-size:18px;font-weight:700;
-  letter-spacing:-.02em;margin:0 0 8px}
-.origin p{font-size:17px;line-height:1.6;color:var(--ink-soft);margin:0;max-width:46ch}
-
-/* ============== FOOTER ============== */
-.foot{background:var(--ink);color:#E9EBEE;padding-top:52px;padding-bottom:56px;
-  border-top:0}
-.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
-.foot-in .t{font-family:var(--f-display);font-size:clamp(20px,3vw,30px);line-height:1.15;
-  font-weight:800;letter-spacing:-.03em;max-width:18ch;margin:0}
-.foot-links{display:flex;gap:22px;flex-wrap:wrap}
-.foot-links a{font-weight:500;font-size:14px;color:#A9B0B8}
-.foot-links a:hover{color:var(--amber)}
-.colophon{margin-top:28px;color:#868D95;font-size:13px}
-
-/* ============== MOTION ============== */
-.rise{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-.rise.seen{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .rise{opacity:1;transform:none}
-  .btn:hover,.card:hover{transform:none}
-  .board:hover .sq,.board .sq:hover{filter:none;transform:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .btn:hover{transform:none}
 }
 </style>
+<noscript><style>.js-only{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<noscript><style>#gate{display:none}#site{opacity:1}</style></noscript>
-
-<section id="gate" aria-label="Open a pack to enter the site">
-  <canvas id="gl" role="button" tabindex="0" aria-label="Booster pack. Drag sideways or use the arrow keys to spin it. Drag down, or press Enter, to tear it open and enter the site."></canvas>
-  <div class="gate-mark">Chess Trading Cards</div>
-  <button class="gate-skip" id="skip" type="button">Skip &rarr;</button>
-  <div class="cue" id="cue">Drag to spin &middot; pull down to open</div>
+<section id="gate" class="is-skipped" role="dialog" aria-modal="true" aria-label="Open a pack">
+  <canvas id="gl" tabindex="0" aria-label="Booster pack. Drag sideways or use the arrow keys to spin it. Drag down, or press Enter, to tear it open."></canvas>
+  <div class="gate-mark" aria-hidden="true">Chess Trading Cards</div>
+  <button class="btn gate-skip" id="skip" type="button">Skip</button>
+  <div class="cue" id="cue">Drag to spin &middot; pull down to open &middot; Esc to skip</div>
   <div class="flash" id="flash"></div>
   <div class="veil" id="veil"></div>
 </section>
 
-<main id="site">
-  <header class="topbar"><div class="wrap topbar-in">
-    <a href="#site" class="brand">Chess <em>Trading Cards</em></a>
-    <nav class="topbar-links" aria-label="Sections">
-      <a href="#board">Card list</a><a href="#rarity">Rarity System</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#main" class="brand"><span class="brand-glyph" aria-hidden="true">&#9822;</span>Chess Trading Cards</a>
+    <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop shop-mobile" data-shop-link>Shop</a>
+    <button type="button" class="menu-btn js-only" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main">
+      <a href="#cards">Cards</a>
+      <a href="#rarity">Rarity</a>
       <a href="#art">The Art</a>
-      <span class="topbar-sep" aria-hidden="true"></span>
-      <a href="https://www.instagram.com/chesstradingcards/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.kickstarter.com/projects/1599635132/chess-trading-cards-a-new-kind-of-chess-collectible" target="_blank" rel="noopener">Kickstarter</a>
-      <a href="mailto:matthew@chesstradingcard.com">Contact</a>
-      <button type="button" id="replay" class="link-pack">Reopen<span class="link-pack-long"> the site</span></button>
-      <a href="https://chess-trading-cards.myshopify.com/" class="link-buy">Shop</a>
+      <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link>Shop</a>
     </nav>
-  </div></header>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <h1 class="rise">Chess deserves <em>better</em> collectibles</h1>
-        <p class="lede rise">For decades, the only real chess merchandise has been boards, pieces, and clocks. We set out to create something meaningfully different.</p>
-        <div class="actions rise">
-          <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--red">Shop packs</a>
-          <a href="#board" class="btn">See the card list</a>
-        </div>
-        <div class="tally rise">
-          <div><b>80</b><span>Numbered cards</span></div>
-          <div><b>64</b><span>Core Set</span></div>
-          <div><b>8</b><span>Monochrome chase cards</span></div>
-        </div>
-      </div>
-      <!-- The one loud thing in the room. These same three cards are given
-           properly, with captions, in the Monochromes section, so here they
-           are the product on show rather than content to be read. -->
-      <div class="hero-art rise" aria-hidden="true">
-        <img src="cards/card-079.png" width="399" height="544" alt="">
-        <img src="cards/card-076.png" width="399" height="544" alt="">
-        <img src="cards/card-078.png" width="399" height="544" alt="">
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow mono"><span>2026</span><span>First Edition</span><span>Foorest Corporation</span></p>
+      <h1 id="hero-title">Chess deserves <em>better</em> collectibles</h1>
+      <p class="hero-sub">A hand-illustrated first edition built around the game. Eight cards per pack. Eighty numbered cards to discover.</p>
+      <div class="actions">
+        <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link>Shop on Shopify
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a href="#cards" class="btn">Explore the cards</a>
       </div>
     </div>
-  </section>
+    <div class="hero-art">
+      <div class="halo dots" aria-hidden="true"></div>
+      <img class="hero-card-sm" src="cards/card-079.png" width="399" height="544" alt="Game of the Century, Monochrome card 79/64">
+      <img class="hero-pack" src="pack-front-560.webp" width="560" height="1040" fetchpriority="high" alt="The sealed First Edition booster pack: contains 8 trading cards">
+      <img class="hero-card" src="cards/card-076.png" width="399" height="544" alt="Paul Morphy, Monochrome card 76/64, illustrated by stinmaster">
+      <p class="hero-cap mono">Illus. stinmaster</p>
+    </div>
+  </div>
+</section>
 
-  <!-- the red to amber rule that closes every content page of the checklist -->
-  <div class="rulebar" role="presentation"></div>
+<section class="facts" aria-label="What is in a pack">
+  <div class="wrap">
+    <ul>
+      <li><b>8 cards</b><span>per pack</span></li>
+      <li><b>64-card</b><span>core set, #1&ndash;64</span></li>
+      <li><b>16 chase</b><span>numbered variants, #65&ndash;80 &middot; <a href="#rarity">how rarity works</a></span></li>
+      <li><b>Hand drawn</b><span>illustrated by Austin McDonald</span></li>
+    </ul>
+  </div>
+</section>
 
-  <!-- blue, so the pale rarity tints all read against the band -->
-  <section class="band band--blue" id="board">
-    <div class="wrap">
-      <div class="band-head rise">
-        <h2>64 squares = 64 cards</h2>
-        <p>The card list as a chess board.</p>
-        <p>Each chess trading card celebrates the moments, ideas, and personalities that make chess unforgettable. From legendary players to iconic openings and defining positions, the collection reflects the depth and culture of the game. The 64-card format is a deliberate nod to the 8&times;8 board.</p>
+<section class="sec" id="cards" aria-labelledby="cards-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no" aria-hidden="true">01</span>
+      <h2 id="cards-title">The cards</h2>
+      <p class="sec-lede">Each card celebrates the moments, ideas, and personalities that make chess unforgettable. Search all 80 numbered cards by name or number.</p>
+    </div>
+
+    <form class="tools js-only" id="catTools" role="search" aria-label="Card catalog">
+      <div class="field">
+        <label for="q">Search by name or number</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Stalemate, 65, 65/64">
       </div>
-      <div class="board-only rise">
-        <div class="board-frame">
-          <div class="ranks" aria-hidden="true">
-            <span>8</span><span>7</span><span>6</span><span>5</span>
-            <span>4</span><span>3</span><span>2</span><span>1</span>
-          </div>
-          <div class="board" id="boardEl" role="img"
-               aria-label="The card list laid out as a chess board: 64 squares for 64 cards, card 1 on a8 through card 64 on h1."></div>
-          <div class="files" aria-hidden="true">
-            <span>a</span><span>b</span><span>c</span><span>d</span>
-            <span>e</span><span>f</span><span>g</span><span>h</span>
-          </div>
+      <fieldset class="fs">
+        <legend>Rarity</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="rar" value="all" checked><span>All</span></label>
+          <label class="chip"><input type="radio" name="rar" value="Common"><span>&#9823; Common</span></label>
+          <label class="chip"><input type="radio" name="rar" value="Uncommon"><span>&#9822; Uncommon</span></label>
+          <label class="chip"><input type="radio" name="rar" value="Rare"><span>&#9820; Rare</span></label>
+          <label class="chip"><input type="radio" name="rar" value="Secret Rare"><span>&#9819; Secret Rare</span></label>
+          <label class="chip"><input type="radio" name="rar" value="Monochrome"><span>&#9818; Monochrome</span></label>
         </div>
-        <p class="readout" id="readout"></p>
+      </fieldset>
+      <fieldset class="fs">
+        <legend>View</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="view" value="list" checked><span>List</span></label>
+          <label class="chip"><input type="radio" name="view" value="board"><span>Board #1&ndash;64</span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="status js-only">
+      <p id="count" role="status" aria-live="polite">Showing all 80 cards</p>
+      <button type="button" class="btn btn--quiet" id="reset">Reset</button>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p>No card matches that search. Try a name like <b>Stalemate</b> or a number like <b>65</b>.</p>
+      <button type="button" class="btn btn--ink" id="reset2">Show all 80 cards</button>
+    </div>
+
+    <div class="board-wrap" id="boardWrap" hidden>
+      <div class="board" id="board" role="grid" aria-label="Core set #1 to 64 on an 8 by 8 board. Use the arrow keys to move between squares."></div>
+      <p class="board-legend">The core set has 64 cards, one per square. Card #1 sits on a8 and #64 on h1. The 16 chase cards, #65&ndash;80, are in List view.</p>
+    </div>
+
+<p class="cat-note"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span>Card art is published online for the eight Monochromes. Every other card is listed by its printed number, title and rarity.</p>
+<!-- catalog:start (generated by tools/build_catalog.py from data/cards.json; do not edit by hand) -->
+<ul class="cat" id="catalog" aria-label="All 80 numbered cards">
+<li data-seq="1"><button type="button" class="tile" data-seq="1"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#1/64</span><b>Pawn (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="2"><button type="button" class="tile" data-seq="2"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#2/64</span><b>Pawn (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="3"><button type="button" class="tile" data-seq="3"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#3/64</span><b>Knight (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="4"><button type="button" class="tile" data-seq="4"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#4/64</span><b>Knight (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="5"><button type="button" class="tile" data-seq="5"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#5/64</span><b>Dark-Square Bishop (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="6"><button type="button" class="tile" data-seq="6"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#6/64</span><b>Light-Square Bishop (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="7"><button type="button" class="tile" data-seq="7"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#7/64</span><b>Dark-Square Bishop (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="8"><button type="button" class="tile" data-seq="8"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#8/64</span><b>Light-Square Bishop (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="9"><button type="button" class="tile" data-seq="9"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#9/64</span><b>Rook (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="10"><button type="button" class="tile" data-seq="10"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#10/64</span><b>Rook (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="11"><button type="button" class="tile" data-seq="11"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#11/64</span><b>Queen (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="12"><button type="button" class="tile" data-seq="12"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#12/64</span><b>Queen (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="13"><button type="button" class="tile" data-seq="13"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#13/64</span><b>King (White)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="14"><button type="button" class="tile" data-seq="14"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#14/64</span><b>King (Black)</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Piece</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="15"><button type="button" class="tile" data-seq="15"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#15/64</span><b>e4</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="16"><button type="button" class="tile" data-seq="16"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#16/64</span><b>d4</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="17"><button type="button" class="tile" data-seq="17"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#17/64</span><b>c4</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="18"><button type="button" class="tile" data-seq="18"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#18/64</span><b>Nf3</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="19"><button type="button" class="tile" data-seq="19"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#19/64</span><b>b3</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="20"><button type="button" class="tile" data-seq="20"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#20/64</span><b>f4</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="21"><button type="button" class="tile" data-seq="21"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#21/64</span><b>Sicilian Defense</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="22"><button type="button" class="tile" data-seq="22"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#22/64</span><b>Caro-Kann Defense</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="23"><button type="button" class="tile" data-seq="23"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#23/64</span><b>Ruy Lopez</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="24"><button type="button" class="tile" data-seq="24"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#24/64</span><b>Queen’s Gambit</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="25"><button type="button" class="tile" data-seq="25"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#25/64</span><b>Nimzo-Indian Defense</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="26"><button type="button" class="tile" data-seq="26"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#26/64</span><b>King’s Indian Defense</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="27"><button type="button" class="tile" data-seq="27"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#27/64</span><b>Italian Game</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="28"><button type="button" class="tile" data-seq="28"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#28/64</span><b>Slav Defense</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="29"><button type="button" class="tile" data-seq="29"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#29/64</span><b>London System</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Opening</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="30"><button type="button" class="tile" data-seq="30"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#30/64</span><b>Classical Chess</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Time control</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="31"><button type="button" class="tile" data-seq="31"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#31/64</span><b>Rapid Chess</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Time control</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="32"><button type="button" class="tile" data-seq="32"><span class="thumb thumb--none t-common" aria-hidden="true">&#9823;</span><span class="meta"><span class="no mono">#32/64</span><b>Blitz Chess</b><span class="sub"><span class="badge b-common"><i aria-hidden="true">&#9823;</i>Common</span><span class="cat-label">Time control</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="33"><button type="button" class="tile" data-seq="33"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#33/64</span><b>Check</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="34"><button type="button" class="tile" data-seq="34"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#34/64</span><b>Online Chess</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Game type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="35"><button type="button" class="tile" data-seq="35"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#35/64</span><b>Correspondence Chess</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Game type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="36"><button type="button" class="tile" data-seq="36"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#36/64</span><b>Stalemate</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Draw type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="37"><button type="button" class="tile" data-seq="37"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#37/64</span><b>Castling</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="38"><button type="button" class="tile" data-seq="38"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#38/64</span><b>Tempo</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="39"><button type="button" class="tile" data-seq="39"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#39/64</span><b>En Passant</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="40"><button type="button" class="tile" data-seq="40"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#40/64</span><b>Blindfold Chess</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Game type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="41"><button type="button" class="tile" data-seq="41"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#41/64</span><b>Bullet Chess</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Time control</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="42"><button type="button" class="tile" data-seq="42"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#42/64</span><b>Checkmate</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Game state</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="43"><button type="button" class="tile" data-seq="43"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#43/64</span><b>Zugzwang</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="44"><button type="button" class="tile" data-seq="44"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#44/64</span><b>Chessboxing</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Game type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="45"><button type="button" class="tile" data-seq="45"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#45/64</span><b>Fifty-Move Rule</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Draw type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="46"><button type="button" class="tile" data-seq="46"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#46/64</span><b>Threefold Repetition</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Draw type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="47"><button type="button" class="tile" data-seq="47"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#47/64</span><b>Fork</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="48"><button type="button" class="tile" data-seq="48"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#48/64</span><b>Pin</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="49"><button type="button" class="tile" data-seq="49"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#49/64</span><b>Skewer</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="50"><button type="button" class="tile" data-seq="50"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#50/64</span><b>Prophylaxis</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="51"><button type="button" class="tile" data-seq="51"><span class="thumb thumb--none t-uncommon" aria-hidden="true">&#9822;</span><span class="meta"><span class="no mono">#51/64</span><b>King Safety</b><span class="sub"><span class="badge b-uncommon"><i aria-hidden="true">&#9822;</i>Uncommon</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="52"><button type="button" class="tile" data-seq="52"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#52/64</span><b>Paul Morphy</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="53"><button type="button" class="tile" data-seq="53"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#53/64</span><b>Wilhelm Steinitz</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="54"><button type="button" class="tile" data-seq="54"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#54/64</span><b>Emanuel Lasker</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="55"><button type="button" class="tile" data-seq="55"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#55/64</span><b>José Raúl Capablanca</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="56"><button type="button" class="tile" data-seq="56"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#56/64</span><b>Ruy López de Segura</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="57"><button type="button" class="tile" data-seq="57"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#57/64</span><b>Howard Staunton</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="58"><button type="button" class="tile" data-seq="58"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#58/64</span><b>The Immortal Game</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Famous game</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="59"><button type="button" class="tile" data-seq="59"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#59/64</span><b>The Gold Coin Game</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Famous game</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="60"><button type="button" class="tile" data-seq="60"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#60/64</span><b>The Opera Game</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Famous game</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="61"><button type="button" class="tile" data-seq="61"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#61/64</span><b>Game of the Century</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Famous game</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="62"><button type="button" class="tile" data-seq="62"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#62/64</span><b>Expert</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Title</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="63"><button type="button" class="tile" data-seq="63"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#63/64</span><b>Master</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Title</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="64"><button type="button" class="tile" data-seq="64"><span class="thumb thumb--none t-rare" aria-hidden="true">&#9820;</span><span class="meta"><span class="no mono">#64/64</span><b>Grandmaster</b><span class="sub"><span class="badge b-rare"><i aria-hidden="true">&#9820;</i>Rare</span><span class="cat-label">Title</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="65"><button type="button" class="tile" data-seq="65"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#65/64</span><b>Stalemate</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Concept</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="66"><button type="button" class="tile" data-seq="66"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#66/64</span><b>Bullet Chess</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Game type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="67"><button type="button" class="tile" data-seq="67"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#67/64</span><b>Chessboxing</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Game type</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="68"><button type="button" class="tile" data-seq="68"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#68/64</span><b>Paul Morphy</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="69"><button type="button" class="tile" data-seq="69"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#69/64</span><b>José Raúl Capablanca</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Legend</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="70"><button type="button" class="tile" data-seq="70"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#70/64</span><b>The Gold Coin Game</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Famous game</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="71"><button type="button" class="tile" data-seq="71"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#71/64</span><b>Game of the Century</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Famous game</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="72"><button type="button" class="tile" data-seq="72"><span class="thumb thumb--none t-secret" aria-hidden="true">&#9819;</span><span class="meta"><span class="no mono">#72/64</span><b>Grandmaster</b><span class="sub"><span class="badge b-secret"><i aria-hidden="true">&#9819;</i>Secret Rare</span><span class="cat-label">Title</span><span class="sr">, card art not published online</span></span></span></button></li>
+<li data-seq="73"><button type="button" class="tile" data-seq="73"><span class="thumb"><img src="cards/card-073.png" width="399" height="544" loading="lazy" decoding="async" alt="Stalemate, card 73/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#73/64</span><b>Stalemate</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Concept</span></span></span></button></li>
+<li data-seq="74"><button type="button" class="tile" data-seq="74"><span class="thumb"><img src="cards/card-074.png" width="399" height="544" loading="lazy" decoding="async" alt="Bullet Chess, card 74/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#74/64</span><b>Bullet Chess</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Game type</span></span></span></button></li>
+<li data-seq="75"><button type="button" class="tile" data-seq="75"><span class="thumb"><img src="cards/card-075.png" width="399" height="544" loading="lazy" decoding="async" alt="Chessboxing, card 75/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#75/64</span><b>Chessboxing</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Game type</span></span></span></button></li>
+<li data-seq="76"><button type="button" class="tile" data-seq="76"><span class="thumb"><img src="cards/card-076.png" width="399" height="544" loading="lazy" decoding="async" alt="Paul Morphy, card 76/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#76/64</span><b>Paul Morphy</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Legend</span></span></span></button></li>
+<li data-seq="77"><button type="button" class="tile" data-seq="77"><span class="thumb"><img src="cards/card-077.png" width="399" height="544" loading="lazy" decoding="async" alt="José Raúl Capablanca, card 77/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#77/64</span><b>José Raúl Capablanca</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Legend</span></span></span></button></li>
+<li data-seq="78"><button type="button" class="tile" data-seq="78"><span class="thumb"><img src="cards/card-078.png" width="399" height="544" loading="lazy" decoding="async" alt="The Gold Coin Game, card 78/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#78/64</span><b>The Gold Coin Game</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Famous game</span></span></span></button></li>
+<li data-seq="79"><button type="button" class="tile" data-seq="79"><span class="thumb"><img src="cards/card-079.png" width="399" height="544" loading="lazy" decoding="async" alt="Game of the Century, card 79/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#79/64</span><b>Game of the Century</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Famous game</span></span></span></button></li>
+<li data-seq="80"><button type="button" class="tile" data-seq="80"><span class="thumb"><img src="cards/card-080.png" width="399" height="544" loading="lazy" decoding="async" alt="Grandmaster, card 80/64, Monochrome, illustrated by stinmaster"></span><span class="meta"><span class="no mono">#80/64</span><b>Grandmaster</b><span class="sub"><span class="badge b-mono"><i aria-hidden="true">&#9818;</i>Monochrome</span><span class="cat-label">Title</span></span></span></button></li>
+</ul>
+<!-- catalog:end -->
+  </div>
+</section>
+
+<section class="sec" id="rarity" aria-labelledby="rarity-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no" aria-hidden="true">02</span>
+      <h2 id="rarity-title">Rarity</h2>
+      <p class="sec-lede">Each card&rsquo;s rarity is shown by a chess piece symbol. Card specs vary by rarity type as follows:</p>
+    </div>
+    <ol class="tiers">
+      <li class="tier"><span class="tier-g bar-common" aria-hidden="true">&#9823;</span><h3>Common</h3>
+        <p class="mono">Pawn &middot; #1&ndash;32 &middot; 32 cards</p>
+        <p>Representing pieces, openings, and basic concepts.</p>
+        <p class="spec">Title, Category, Detail, Matte illustration (1/2 card), Illustrator credit, Card number, Border, and Rarity indicator (Pawn).</p></li>
+      <li class="tier"><span class="tier-g bar-uncommon" aria-hidden="true">&#9822;</span><h3>Uncommon</h3>
+        <p class="mono">Knight &middot; #33&ndash;51 &middot; 19 cards</p>
+        <p>Focus on more intricate concepts.</p>
+        <p class="spec">Same as Common, except for Rarity indicator (Knight).</p></li>
+      <li class="tier"><span class="tier-g bar-rare" aria-hidden="true">&#9820;</span><h3>Rare</h3>
+        <p class="mono">Rook &middot; #52&ndash;64 &middot; 13 cards</p>
+        <p>Spotlighting famous games and legendary players.</p>
+        <p class="spec">Same as Common, except for Holographic illustration (1/2 card) and Rarity indicator (Rook).</p></li>
+      <li class="tier"><span class="tier-g bar-secret" aria-hidden="true">&#9819;</span><h3>Secret Rare</h3>
+        <p class="mono">Queen &middot; #65&ndash;72 &middot; 8 cards</p>
+        <p>Full art adaptations of select cards within the main set.</p>
+        <p class="spec">Same as Common, except for Holographic illustration (full card) and Rarity indicator (Queen).</p></li>
+      <li class="tier"><span class="tier-g bar-mono" aria-hidden="true">&#9818;</span><h3>Monochrome</h3>
+        <p class="mono">King &middot; #73&ndash;80 &middot; 8 cards</p>
+        <p>Special versions of Secret Rares. Extremely limited - one of each per print run.</p>
+        <p class="spec">Same as Common, except for Monochromatic illustration (full card) and Rarity indicator (King).</p></li>
+    </ol>
+    <p class="over"><b>Why some cards read 65/64 to 80/64.</b> The core set is numbered out of 64, a nod to the 8&times;8 board. The 16 chase cards keep the /64 and continue the count past it, so a number above 64 always means a Secret Rare or a Monochrome.</p>
+    <div class="pack-line" aria-label="What each pack contains">
+      <span class="mono">Each pack</span>
+      <span><b>5</b>Common</span><span><b>2</b>Uncommon</span><span><b>1</b>Rare*</span>
+    </div>
+    <p class="mono" style="color:var(--muted);margin:8px 0 0">*In some packs, the Rare slot may be replaced with Secret Rare or 1/1 card.</p>
+  </div>
+</section>
+
+<section class="sec" id="variants" aria-labelledby="variants-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no" aria-hidden="true">03</span>
+      <h2 id="variants-title">Variant families</h2>
+      <p class="sec-lede">Eight cards from the core set have a Secret Rare and a Monochrome version. No other card has a parallel.</p>
+    </div>
+<!-- families:start (generated) -->
+<ul class="fams">
+<li class="fam"><strong>Stalemate</strong><button type="button" class="step" data-open-card="36">#36/64<span class="sr"> Stalemate</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="65">#65/64<span class="sr"> Stalemate</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="73">#73/64<span class="sr"> Stalemate</span> Monochrome</button></li>
+<li class="fam"><strong>Bullet Chess</strong><button type="button" class="step" data-open-card="41">#41/64<span class="sr"> Bullet Chess</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="66">#66/64<span class="sr"> Bullet Chess</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="74">#74/64<span class="sr"> Bullet Chess</span> Monochrome</button></li>
+<li class="fam"><strong>Chessboxing</strong><button type="button" class="step" data-open-card="44">#44/64<span class="sr"> Chessboxing</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="67">#67/64<span class="sr"> Chessboxing</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="75">#75/64<span class="sr"> Chessboxing</span> Monochrome</button></li>
+<li class="fam"><strong>Paul Morphy</strong><button type="button" class="step" data-open-card="52">#52/64<span class="sr"> Paul Morphy</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="68">#68/64<span class="sr"> Paul Morphy</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="76">#76/64<span class="sr"> Paul Morphy</span> Monochrome</button></li>
+<li class="fam"><strong>José Raúl Capablanca</strong><button type="button" class="step" data-open-card="55">#55/64<span class="sr"> José Raúl Capablanca</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="69">#69/64<span class="sr"> José Raúl Capablanca</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="77">#77/64<span class="sr"> José Raúl Capablanca</span> Monochrome</button></li>
+<li class="fam"><strong>The Gold Coin Game</strong><button type="button" class="step" data-open-card="59">#59/64<span class="sr"> The Gold Coin Game</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="70">#70/64<span class="sr"> The Gold Coin Game</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="78">#78/64<span class="sr"> The Gold Coin Game</span> Monochrome</button></li>
+<li class="fam"><strong>Game of the Century</strong><button type="button" class="step" data-open-card="61">#61/64<span class="sr"> Game of the Century</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="71">#71/64<span class="sr"> Game of the Century</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="79">#79/64<span class="sr"> Game of the Century</span> Monochrome</button></li>
+<li class="fam"><strong>Grandmaster</strong><button type="button" class="step" data-open-card="64">#64/64<span class="sr"> Grandmaster</span> Base</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="72">#72/64<span class="sr"> Grandmaster</span> Secret Rare</button><span class="arrow" aria-hidden="true">&rarr;</span><button type="button" class="step" data-open-card="80">#80/64<span class="sr"> Grandmaster</span> Monochrome</button></li>
+</ul>
+<!-- families:end -->
+  </div>
+</section>
+
+<section class="sec chase" aria-labelledby="chase-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no" aria-hidden="true">04</span>
+      <h2 id="chase-title">Monochromes</h2>
+      <p class="sec-lede">The set also contains 8 Monochromatic cards, which are special versions of Secret Rares. Monochromes are extremely limited - one of each per print run.</p>
+    </div>
+<!-- chase:start (generated) -->
+<ul class="chase-row">
+<li><figure><img src="cards/card-073.png" width="399" height="544" loading="lazy" decoding="async" alt="Stalemate, card 73/64, Monochrome, illustrated by stinmaster"><figcaption>Stalemate<span>73/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-074.png" width="399" height="544" loading="lazy" decoding="async" alt="Bullet Chess, card 74/64, Monochrome, illustrated by stinmaster"><figcaption>Bullet Chess<span>74/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-075.png" width="399" height="544" loading="lazy" decoding="async" alt="Chessboxing, card 75/64, Monochrome, illustrated by stinmaster"><figcaption>Chessboxing<span>75/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-076.png" width="399" height="544" loading="lazy" decoding="async" alt="Paul Morphy, card 76/64, Monochrome, illustrated by stinmaster"><figcaption>Paul Morphy<span>76/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-077.png" width="399" height="544" loading="lazy" decoding="async" alt="José Raúl Capablanca, card 77/64, Monochrome, illustrated by stinmaster"><figcaption>José Raúl Capablanca<span>77/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-078.png" width="399" height="544" loading="lazy" decoding="async" alt="The Gold Coin Game, card 78/64, Monochrome, illustrated by stinmaster"><figcaption>The Gold Coin Game<span>78/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-079.png" width="399" height="544" loading="lazy" decoding="async" alt="Game of the Century, card 79/64, Monochrome, illustrated by stinmaster"><figcaption>Game of the Century<span>79/64</span></figcaption></figure></li>
+<li><figure><img src="cards/card-080.png" width="399" height="544" loading="lazy" decoding="async" alt="Grandmaster, card 80/64, Monochrome, illustrated by stinmaster"><figcaption>Grandmaster<span>80/64</span></figcaption></figure></li>
+</ul>
+<!-- chase:end -->
+  </div>
+</section>
+
+<section class="sec" id="art" aria-labelledby="art-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no" aria-hidden="true">05</span>
+      <h2 id="art-title">The art and the makers</h2>
+      <p class="sec-lede">All illustrations are completely hand drawn by stinmaster (Austin McDonald).</p>
+    </div>
+    <div class="art-grid">
+      <div>
+        <p>Stinmaster is an NYC-based illustrator and tattoo artist. A mutual friend introduced us and I was immediately struck by his art; combining nostalgia, game culture, fantasy, and anime with intricate dotwork.</p>
+        <p>Stinmaster and I kicked off the project with an immersion session where we spent hours talking chess, handling our favorite trading cards, and talking about our vision for the art.</p>
+        <p>From there, stinmaster has shown his talents by translating each idea into an initial sketch, then color mock, then the final illustrations that you see on each card.</p>
+        <h3>How we got started</h3>
+        <p>We ran a Kickstarter in spring 2026 and raised almost $7,000. With that, we secured enough interest to illustrate and print a complete run of our first set. We are excited to share that with the world.</p>
+        <dl class="credits">
+          <dt>Illustration</dt><dd>stinmaster &middot; Austin McDonald</dd>
+          <dt>Created by</dt><dd>byredofantome &middot; Matt Biancuzzo</dd>
+        </dl>
+      </div>
+      <div class="noai">
+        <p class="big">Every illustration is created entirely by hand. No AI tools are used in the creation of this artwork.</p>
+        <p>It was always critical to this project to preserve and promote human artists, as opposed to taking &lsquo;the easy way out&rsquo; with AI-generated content.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band" id="rarity">
-    <div class="wrap">
-      <div class="band-head rise">
-        <h2>Rarity System</h2>
-        <p>Each card contains consistent art, typography, and design. Card specs vary by rarity type as follows:</p>
+<section class="sec" id="identify" aria-labelledby="id-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no" aria-hidden="true">06</span>
+      <h2 id="id-title">Identify your card</h2>
+      <p class="sec-lede">A reference for naming a card the same way every time, for your own records or a grading submission form.</p>
+    </div>
+    <div class="id-grid">
+      <div class="id-card">
+        <h3>Naming format</h3>
+        <p class="fmt">2026 &middot; Foorest Corporation &middot; Chess Trading Cards First Edition &middot; [printed title] &middot; #[printed number] &middot; [variant]</p>
+        <p>Use the number exactly as printed on the card, such as <b>65/64</b>. Open any card in the catalog above to copy its full summary.</p>
       </div>
-      <div class="ladder rise">
-        <div class="rung">
-          <span class="glyph g-common" aria-hidden="true">&#9823;</span>
-          <div><h3>Common</h3><div class="who">Pawn</div></div>
-          <div class="rng">#1&ndash;32<small>32 cards</small></div>
-          <div class="treat">Title, Category, Detail, Matte illustration (1/2 card), Illustrator credit, Card number, Border, and Rarity indicator (Pawn).</div>
-        </div>
-        <div class="rung">
-          <span class="glyph g-uncommon" aria-hidden="true">&#9822;</span>
-          <div><h3>Uncommon</h3><div class="who">Knight</div></div>
-          <div class="rng">#33&ndash;51<small>19 cards</small></div>
-          <div class="treat">Same as Common, except for Rarity indicator (Knight).</div>
-        </div>
-        <div class="rung">
-          <span class="glyph g-rare" aria-hidden="true">&#9820;</span>
-          <div><h3>Rare</h3><div class="who">Rook</div></div>
-          <div class="rng">#52&ndash;64<small>13 cards</small></div>
-          <div class="treat">Same as Common, except for Holographic illustration (1/2 card) and Rarity indicator (Rook).</div>
-        </div>
-        <div class="rung">
-          <span class="glyph g-secret" aria-hidden="true">&#9819;</span>
-          <div><h3>Secret Rare</h3><div class="who">Queen</div></div>
-          <div class="rng">#65&ndash;72<small>8 cards</small></div>
-          <div class="treat">Same as Common, except for Holographic illustration (full card) and Rarity indicator (Queen).</div>
-        </div>
-        <div class="rung">
-          <span class="glyph g-mono" aria-hidden="true">&#9818;</span>
-          <div><h3>Monochrome</h3><div class="who">King</div></div>
-          <div class="rng">#73&ndash;80<small>8 cards</small></div>
-          <div class="treat">Same as Common, except for Monochromatic illustration (full card) and Rarity indicator (King).</div>
-        </div>
+      <div class="id-card">
+        <h3>Grading</h3>
+        <p>PSA publishes its own instructions for identifying a card when you submit it.</p>
+        <p><a class="btn btn--quiet" href="https://www.psacard.com/info/get-started" rel="noopener">Read PSA&rsquo;s getting started guide</a></p>
+        <p class="mono" style="color:var(--muted)">This page is a naming reference only. It is not a PSA listing and makes no claim about grading eligibility or value.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band" id="variations">
-    <div class="wrap">
-      <div class="band-head rise">
-        <h2>These ones also have Secret Rare and Monochrome variations</h2>
-        <p>This set contains 8 Secret Rare cards, which are full art adaptations of select cards within the main set.</p>
-      </div>
-      <div class="promo-grid rise" id="promoGrid"></div>
+<section class="sec js-only" aria-labelledby="pack-title" style="padding-top:0;border-top:0">
+  <div class="wrap">
+    <div class="pack-panel">
+      <p id="pack-title">Open a virtual pack</p>
+      <button type="button" class="btn btn--ink" id="openPack">Open a pack</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band band--ink">
-    <div class="wrap">
-      <div class="band-head rise">
-        <h2 style="color:#fff">Monochromes</h2>
-        <p>The set also contains 8 Monochromatic cards, which are special versions of Secret Rares. Monochromes are extremely limited - one of each per print run.</p>
-      </div>
-      <div class="mono-strip rise" id="monoStrip"></div>
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap close-in">
+    <img src="pack-front-560.webp" width="560" height="1040" loading="lazy" alt="The First Edition booster pack">
+    <div>
+      <h2 id="close-title">Chess deserves better collectibles</h2>
+      <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--ink" data-shop-link>Shop on Shopify
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band band--yellow" id="shop">
-    <div class="wrap">
-      <div class="band-head rise">
-        <h2>Shop</h2>
-        
-      </div>
-      <div class="storelink rise">
-        <a class="btn btn--red" href="https://chess-trading-cards.myshopify.com/">Shop packs</a>
-      </div>
-      <div class="odds rise">
-        <h3>Each pack</h3>
-        <ul>
-          <li><b>5</b>Common</li><li><b>2</b>Uncommon</li><li><b>1</b>Rare*</li>
-        </ul>
-        <p class="fine">*In some packs, the Rare slot may be replaced with Secret Rare or 1/1 card.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="art">
-    <div class="wrap">
-      <div class="band-head rise">
-        <h2>The Art (and Artist)</h2>
-        <p>All illustrations are completely hand drawn by stinmaster (Austin McDonald).</p>
-      </div>
-      <div class="art-layout rise">
-        <div class="art-copy">
-          <p>Stinmaster is an NYC-based illustrator and tattoo artist. A mutual friend introduced us and I was immediately struck by his art; combining nostalgia, game culture, fantasy, and anime with intricate dotwork.</p>
-          <p>Stinmaster and I kicked off the project with an immersion session where we spent hours talking chess, handling our favorite trading cards, and talking about our vision for the art. From there, stinmaster has shown his talents by translating each idea into an initial sketch, then color mock, then the final illustrations that you see on each card.</p>
-          <div class="origin">
-            <h3>How we got started</h3>
-            <p>We ran a Kickstarter in spring 2026 and raised almost $7,000. With that, we secured enough interest to illustrate and print a complete run of our first set. We are excited to share that with the world.</p>
-          </div>
-          <dl class="credits">
-            <div class="credit"><dt>Illustration</dt><dd>stinmaster <span>&middot; Austin McDonald</span></dd></div>
-            <div class="credit"><dt>Created by</dt><dd>byredofantome <span>&middot; Matt Biancuzzo</span></dd></div>
-          </dl>
-        </div>
-        <div class="sheet">
-          <p class="big">Every illustration is created entirely by hand. <mark>No AI tools</mark> are used in the creation of this artwork.</p>
-          <p>It was always critical to this project to preserve and promote human artists, as opposed to taking &lsquo;the easy way out&rsquo; with AI-generated content.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="rulebar" role="presentation"></div>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-in">
-        <p class="t">Chess deserves better collectibles</p>
-        <div class="foot-links"><a href="https://www.instagram.com/chesstradingcards/" target="_blank" rel="noopener">Instagram</a><a href="https://www.kickstarter.com/projects/1599635132/chess-trading-cards-a-new-kind-of-chess-collectible" target="_blank" rel="noopener">Kickstarter</a><a href="mailto:matthew@chesstradingcard.com">Contact</a></div>
-      </div>
-      <div class="colophon"><span class="data">For more, visit us at: chesstradingcard.com</span></div>
-    </div>
-  </footer>
 </main>
 
+<footer class="foot">
+  <div class="wrap foot-in">
+    <nav aria-label="Footer">
+      <a href="https://chess-trading-cards.myshopify.com/" data-shop-link>Shop</a>
+      <a href="https://www.instagram.com/chesstradingcards/" rel="noopener">Instagram</a>
+      <a href="https://www.kickstarter.com/projects/1599635132/chess-trading-cards-a-new-kind-of-chess-collectible" rel="noopener">Kickstarter</a>
+      <a href="mailto:matthew@chesstradingcard.com">Contact</a>
+    </nav>
+    <div>
+      <p>Illustrations by stinmaster (Austin McDonald)</p>
+      <p>&copy; 2026 Foorest Corporation. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="card-dlg" id="cardDlg" aria-labelledby="dlgTitle">
+  <button type="button" class="btn btn--quiet dlg-close" id="dlgClose" aria-label="Close card details">&times;</button>
+  <div class="dlg-in" id="dlgBody"></div>
+</dialog>
+
+<!-- data:start (generated) -->
+<script type="application/json" id="card-data">{"set":"Chess Trading Cards First Edition","year":2026,"publisher":"Foorest Corporation","artist":"stinmaster (Austin McDonald)","notes":["Titles, numbers, categories and card text for #1-64 and #73-80 were read from the print production files (common, uncommon, rare, one_of_one PDFs). #65-72 come from the printed First Edition Checklist; their text matches the base cards.","#15 e4 and #16 d4 follow the production files and printed cards. The printed checklist booklet lists them the other way round.","Only Monochrome art (#73-80) is published on the site, per the owner's rule in CLAUDE.md."],"cards":[{"sequence":1,"printedNumber":"1/64","title":"Pawn (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A foot soldier who stands as the first line of defense for the black king.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":2,"printedNumber":"2/64","title":"Pawn (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A sometimes overlooked piece that can make or break a game, especially when reaching the end of the board.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":3,"printedNumber":"3/64","title":"Knight (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A versatile defender of the black king, especially critical in closed positions.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":4,"printedNumber":"4/64","title":"Knight (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A tricky, maneuvering piece that reaches its maximum power when stationed in the center of the board.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":5,"printedNumber":"5/64","title":"Dark-Square Bishop (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A long-range sniper that attacks from distance and is sometimes overlooked.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":6,"printedNumber":"6/64","title":"Light-Square Bishop (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A favorite piece of world champions, especially those who prefer bishops over knights.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":7,"printedNumber":"7/64","title":"Dark-Square Bishop (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"A pivotal piece in keeping White’s forces at bay, often important to keep on the board.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":8,"printedNumber":"8/64","title":"Light-Square Bishop (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"Bishops love open diagonals and are especially strong in the endgame.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":9,"printedNumber":"9/64","title":"Rook (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"With many pieces on the board, Rooks are often relegated to defense of the King.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":10,"printedNumber":"10/64","title":"Rook (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"In the endgame, Rooks come to life, often to escort pawns or dart behind enemy lines.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":11,"printedNumber":"11/64","title":"Queen (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"Moving as both a Bishop and Rook combined, the Queen can cover the most squares at one time.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":12,"printedNumber":"12/64","title":"Queen (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"Your Queen is powerful, but bringing her out too early can backfire if you aren’t careful.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":13,"printedNumber":"13/64","title":"King (White)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"The commander of its army, the King often prefers to observe the action rather than become part of it.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":14,"printedNumber":"14/64","title":"King (Black)","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Piece","description":"In the endgame, the King’s true power is revealed when he advances to lead his remaining pawns down the board.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":15,"printedNumber":"15/64","title":"e4","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"The “best by test” first move, often leading to open, tactical middle games.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":16,"printedNumber":"16/64","title":"d4","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"A popular first move, preferred by positional and calculating players.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":17,"printedNumber":"17/64","title":"c4","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Popularized by English players, now beloved as a solid, but somewhat offbeat opening option.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":18,"printedNumber":"18/64","title":"Nf3","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Solid, flexible, and often lethal, 1. Nf3 is often employed by the world’s strongest players.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":19,"printedNumber":"19/64","title":"b3","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"A less common, modern approach to opening theory, used to get ‘fresh’ positions.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":20,"printedNumber":"20/64","title":"f4","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Bird’s Opening is an aggressive, unconventional chess opening often- played in blitz.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":21,"printedNumber":"21/64","title":"Sicilian Defense","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Black’s most fighting response to 1. e4... hope you brought your opening book.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":22,"printedNumber":"22/64","title":"Caro-Kann Defense","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Especially common at the novice ranks, this defense can be other-worldly, or a theoretical slog.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":23,"printedNumber":"23/64","title":"Ruy Lopez","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Named after Ruy López de Segura, also called “the Spanish”, one of the most studied openings in history.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":24,"printedNumber":"24/64","title":"Queen’s Gambit","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"After 1. d4 d5, White offers the c-pawn with 2. c4... will Black accept this “free” pawn?","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":25,"printedNumber":"25/64","title":"Nimzo-Indian Defense","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"A highly reputable and flexible chess opening for Black against 1. d4.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":26,"printedNumber":"26/64","title":"King’s Indian Defense","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"A favorite opening system for Black, chock full of tricks and traps.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":27,"printedNumber":"27/64","title":"Italian Game","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"Another historical opening, likely to lead to the Giuoco Piano or more aggressive ‘Fried Liver Attack’.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":28,"printedNumber":"28/64","title":"Slav Defense","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"A fighting option against the Queen’s Gambit focusing on pawn structure and dark square maneuvers.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":29,"printedNumber":"29/64","title":"London System","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Opening","description":"A stable, reliable opening arising from d4… which may also bore your opponent to sleep.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":30,"printedNumber":"30/64","title":"Classical Chess","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Time control","description":"The most “official” time control, often regarded as the gold standard for competitive play.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":31,"printedNumber":"31/64","title":"Rapid Chess","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Time control","description":"A happy medium between Classical and Blitz chess.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":32,"printedNumber":"32/64","title":"Blitz Chess","rarity":"Common","piece":"Pawn","finish":"Matte illustration (1/2 card)","category":"Time control","description":"A favorite time control for casual chess, often employed in social environments and online.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":33,"printedNumber":"33/64","title":"Check","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"Check! Your king is under attack and you must get him to safety on the next move.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":34,"printedNumber":"34/64","title":"Online Chess","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Game type","description":"Tens of millions of online chess games are played per day on computers and phones around the world.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":35,"printedNumber":"35/64","title":"Correspondence Chess","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Game type","description":"Before phones and computers, players commonly competed using the national postal service.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":36,"printedNumber":"36/64","title":"Stalemate","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Draw type","description":"You aren’t in check, but there are no legal moves on the board... it’s a draw.","frontImage":null,"backImage":null,"relatedSequences":[65,73],"alt":null,"textSource":"production file"},{"sequence":37,"printedNumber":"37/64","title":"Castling","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"A hallmark of the opening phase, castling brings your king to safety while developing a rook.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":38,"printedNumber":"38/64","title":"Tempo","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"Italian for “time”, refers to a single turn or move on the board.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":39,"printedNumber":"39/64","title":"En Passant","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"A mythical move allowing you to capture a pawn behind the square it landed on.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":40,"printedNumber":"40/64","title":"Blindfold Chess","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Game type","description":"An unusual skill developed by strong players, enabling them to play chess without looking at the board.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":41,"printedNumber":"41/64","title":"Bullet Chess","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Time control","description":"The fastest time control! Pieces move at Mach speeds, watch out for your clock.","frontImage":null,"backImage":null,"relatedSequences":[66,74],"alt":null,"textSource":"production file"},{"sequence":42,"printedNumber":"42/64","title":"Checkmate","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Game state","description":"The ultimate objective: a position where the king is under attack and cannot escape capture.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":43,"printedNumber":"43/64","title":"Zugzwang","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"There is no good path forward – you must make a move, but all roads lead to a menacing outcome.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":44,"printedNumber":"44/64","title":"Chessboxing","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Game type","description":"Alternating rounds of chess and boxing, where you can win by checkmate or knockout.","frontImage":null,"backImage":null,"relatedSequences":[67,75],"alt":null,"textSource":"production file"},{"sequence":45,"printedNumber":"45/64","title":"Fifty-Move Rule","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Draw type","description":"After fifty moves without a pawn move or capture, you may claim a draw.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":46,"printedNumber":"46/64","title":"Threefold Repetition","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Draw type","description":"When an exact position has repeated at least three times, a player can claim a draw.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":47,"printedNumber":"47/64","title":"Fork","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"A tactical motif when a piece moves to attack at least two pieces at once.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":48,"printedNumber":"48/64","title":"Pin","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"Relative and absolute pins result when you can’t or shouldn’t move the piece in front of another.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":49,"printedNumber":"49/64","title":"Skewer","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"Achieved when attacking an opponent’s piece through another piece!","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":50,"printedNumber":"50/64","title":"Prophylaxis","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"The concept of proactively defending your position, despite not needing to immediately.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":51,"printedNumber":"51/64","title":"King Safety","rarity":"Uncommon","piece":"Knight","finish":"Matte illustration (1/2 card)","category":"Concept","description":"One of the strongest indicators of a game evaluation - an unsafe king can quickly spell disaster.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":52,"printedNumber":"52/64","title":"Paul Morphy","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Legend","description":"An American who dominated the global chess scene in the 1800s, known for his blindfold simuls.","frontImage":null,"backImage":null,"relatedSequences":[68,76],"alt":null,"textSource":"production file"},{"sequence":53,"printedNumber":"53/64","title":"Wilhelm Steinitz","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Legend","description":"The first official chess world champion, achieved by defeating Zukertort in 1886.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":54,"printedNumber":"54/64","title":"Emanuel Lasker","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Legend","description":"The longest undisputed reign of any world champion, holding the title for 27 years from 1894 to 1921","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":55,"printedNumber":"55/64","title":"José Raúl Capablanca","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Legend","description":"The third chess world champion ushered in a modern era of chess with his exceptional precision & endgame play.","frontImage":null,"backImage":null,"relatedSequences":[69,77],"alt":null,"textSource":"production file"},{"sequence":56,"printedNumber":"56/64","title":"Ruy López de Segura","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Legend","description":"A Spanish priest and strong chess player who popularized early opening theory.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":57,"printedNumber":"57/64","title":"Howard Staunton","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Legend","description":"The English player who championed standardized, international customs for chess.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":58,"printedNumber":"58/64","title":"The Immortal Game","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Famous game","description":"Anderssen gave up both rooks, a bishop, and his queen, for checkmate, defining the romantic era of chess.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":59,"printedNumber":"59/64","title":"The Gold Coin Game","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Famous game","description":"The game containing a move so beautiful that spectators showered the board with gold coins.","frontImage":null,"backImage":null,"relatedSequences":[70,78],"alt":null,"textSource":"production file"},{"sequence":60,"printedNumber":"60/64","title":"The Opera Game","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Famous game","description":"Morphy’s brilliant attacking masterpiece, played against two aristocrats during an opera.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":61,"printedNumber":"61/64","title":"Game of the Century","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Famous game","description":"A queen sacrifice followed by a stunning knight windmill, proving the power of superior calculation.","frontImage":null,"backImage":null,"relatedSequences":[71,79],"alt":null,"textSource":"production file"},{"sequence":62,"printedNumber":"62/64","title":"Expert","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Title","description":"A well-respected chess title achieved through rigorous training and dedication.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":63,"printedNumber":"63/64","title":"Master","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Title","description":"An elite title reflecting the top percentile of competitive players, lauded in society as a top intellectual achievement.","frontImage":null,"backImage":null,"relatedSequences":[],"alt":null,"textSource":"production file"},{"sequence":64,"printedNumber":"64/64","title":"Grandmaster","rarity":"Rare","piece":"Rook","finish":"Holographic illustration (1/2 card)","category":"Title","description":"Congratulations, you have proved your skill and become the ultimate master of squares.","frontImage":null,"backImage":null,"relatedSequences":[72,80],"alt":null,"textSource":"production file"},{"sequence":65,"printedNumber":"65/64","title":"Stalemate","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Concept","description":"You aren’t in check, but there are no legal moves on the board... it’s a draw.","frontImage":null,"backImage":null,"relatedSequences":[36,73],"alt":null,"textSource":"printed checklist"},{"sequence":66,"printedNumber":"66/64","title":"Bullet Chess","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Game type","description":"The fastest time control! Pieces move at Mach speeds, watch out for your clock.","frontImage":null,"backImage":null,"relatedSequences":[41,74],"alt":null,"textSource":"printed checklist"},{"sequence":67,"printedNumber":"67/64","title":"Chessboxing","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Game type","description":"Alternating rounds of chess and boxing, where you can win by checkmate or knockout.","frontImage":null,"backImage":null,"relatedSequences":[44,75],"alt":null,"textSource":"printed checklist"},{"sequence":68,"printedNumber":"68/64","title":"Paul Morphy","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Legend","description":"An American who dominated the global chess scene in the 1800s, known for his blindfold simuls.","frontImage":null,"backImage":null,"relatedSequences":[52,76],"alt":null,"textSource":"printed checklist"},{"sequence":69,"printedNumber":"69/64","title":"José Raúl Capablanca","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Legend","description":"The third chess world champion ushered in a modern era of chess with his exceptional precision & endgame play.","frontImage":null,"backImage":null,"relatedSequences":[55,77],"alt":null,"textSource":"printed checklist"},{"sequence":70,"printedNumber":"70/64","title":"The Gold Coin Game","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Famous game","description":"The game containing a move so beautiful that spectators showered the board with gold coins.","frontImage":null,"backImage":null,"relatedSequences":[59,78],"alt":null,"textSource":"printed checklist"},{"sequence":71,"printedNumber":"71/64","title":"Game of the Century","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Famous game","description":"A queen sacrifice followed by a stunning knight windmill, proving the power of superior calculation.","frontImage":null,"backImage":null,"relatedSequences":[61,79],"alt":null,"textSource":"printed checklist"},{"sequence":72,"printedNumber":"72/64","title":"Grandmaster","rarity":"Secret Rare","piece":"Queen","finish":"Holographic illustration (full card)","category":"Title","description":"Congratulations, you have proved your skill and become the ultimate master of squares.","frontImage":null,"backImage":null,"relatedSequences":[64,80],"alt":null,"textSource":"printed checklist"},{"sequence":73,"printedNumber":"73/64","title":"Stalemate","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Concept","description":"You aren’t in check, but there are no legal moves on the board... it’s a draw.","frontImage":"cards/card-073.png","backImage":null,"relatedSequences":[36,65],"alt":"Stalemate, card 73/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":74,"printedNumber":"74/64","title":"Bullet Chess","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Game type","description":"The fastest time control! Pieces move at Mach speeds, watch out for your clock.","frontImage":"cards/card-074.png","backImage":null,"relatedSequences":[41,66],"alt":"Bullet Chess, card 74/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":75,"printedNumber":"75/64","title":"Chessboxing","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Game type","description":"Alternating rounds of chess and boxing, where you can win by checkmate or knockout.","frontImage":"cards/card-075.png","backImage":null,"relatedSequences":[44,67],"alt":"Chessboxing, card 75/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":76,"printedNumber":"76/64","title":"Paul Morphy","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Legend","description":"An American who dominated the global chess scene in the 1800s, known for his blindfold simuls.","frontImage":"cards/card-076.png","backImage":null,"relatedSequences":[52,68],"alt":"Paul Morphy, card 76/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":77,"printedNumber":"77/64","title":"José Raúl Capablanca","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Legend","description":"The third chess world champion ushered in a modern era of chess with his exceptional precision & endgame play.","frontImage":"cards/card-077.png","backImage":null,"relatedSequences":[55,69],"alt":"José Raúl Capablanca, card 77/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":78,"printedNumber":"78/64","title":"The Gold Coin Game","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Famous game","description":"The game containing a move so beautiful that spectators showered the board with gold coins.","frontImage":"cards/card-078.png","backImage":null,"relatedSequences":[59,70],"alt":"The Gold Coin Game, card 78/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":79,"printedNumber":"79/64","title":"Game of the Century","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Famous game","description":"A queen sacrifice followed by a stunning knight windmill, proving the power of superior calculation.","frontImage":"cards/card-079.png","backImage":null,"relatedSequences":[61,71],"alt":"Game of the Century, card 79/64, Monochrome, illustrated by stinmaster","textSource":"production file"},{"sequence":80,"printedNumber":"80/64","title":"Grandmaster","rarity":"Monochrome","piece":"King","finish":"Monochromatic illustration (full card)","category":"Title","description":"Congratulations, you have proved your skill and become the ultimate master of squares.","frontImage":"cards/card-080.png","backImage":null,"relatedSequences":[64,72],"alt":"Grandmaster, card 80/64, Monochrome, illustrated by stinmaster","textSource":"production file"}]}</script>
+<!-- data:end -->
+
 <script>
-var CARDS=[
-[1,"Pawn (Black)","Piece","A foot soldier who stands as the first line of defense for the black king.",1],
-[2,"Pawn (White)","Piece","A sometimes overlooked piece that can make or break a game, especially when reaching the end of the board.",1],
-[3,"Knight (Black)","Piece","A versatile defender of the black king, especially critical in closed positions.",1],
-[4,"Knight (White)","Piece","A tricky, maneuvering piece that reaches its maximum power when stationed in the center of the board.",1],
-[5,"Dark-Square Bishop (White)","Piece","A long-range sniper that attacks from distance and is sometimes overlooked.",1],
-[6,"Light-Square Bishop (White)","Piece","A favorite piece of world champions, especially those who prefer bishops over knights.",1],
-[7,"Dark-Square Bishop (Black)","Piece","A pivotal piece in keeping White’s forces at bay, often important to keep on the board.",1],
-[8,"Light-Square Bishop (Black)","Piece","Bishops love open diagonals and are especially strong in the endgame.",1],
-[9,"Rook (White)","Piece","With many pieces on the board, Rooks are often relegated to defense of the King.",1],
-[10,"Rook (Black)","Piece","In the endgame, Rooks come to life, often to escort pawns or dart behind enemy lines.",1],
-[11,"Queen (White)","Piece","Moving as both a Bishop and Rook combined, the Queen can cover the most squares at one time.",1],
-[12,"Queen (Black)","Piece","Your Queen is powerful, but bringing her out too early can backfire if you aren’t careful.",1],
-[13,"King (White)","Piece","The commander of its army, the King often prefers to observe the action rather than become part of it.",1],
-[14,"King (Black)","Piece","In the endgame, the King’s true power is revealed when he advances to lead his remaining pawns down the board.",1],
-[15,"e4","Opening","The “best by test” first move, often leading to open, tactical middle games.",1],
-[16,"d4","Opening","A popular first move, preferred by positional and calculating players.",1],
-[17,"c4","Opening","Popularized by English players, now beloved as a solid, but somewhat offbeat opening option.",1],
-[18,"Nf3","Opening","Solid, flexible, and often lethal, 1. Nf3 is often employed by the world’s strongest players.",1],
-[19,"b3","Opening","A less common, modern approach to opening theory, used to get ‘fresh’ positions.",1],
-[20,"f4","Opening","Bird’s Opening is an aggressive, unconventional chess opening often- played in blitz.",1],
-[21,"Sicilian Defense","Opening","Black’s most fighting response to 1. e4... hope you brought your opening book.",1],
-[22,"Caro-Kann Defense","Opening","Especially common at the novice ranks, this defense can be other-worldly, or a theoretical slog.",1],
-[23,"Ruy Lopez","Opening","Named after Ruy López de Segura, also called “the Spanish”, one of the most studied openings in history.",1],
-[24,"Queen’s Gambit","Opening","After 1. d4 d5, White offers the c-pawn with 2. c4... will Black accept this “free” pawn?",1],
-[25,"Nimzo-Indian Defense","Opening","A highly reputable and flexible chess opening for Black against 1. d4.",1],
-[26,"King’s Indian Defense","Opening","A favorite opening system for Black, chock full of tricks and traps.",1],
-[27,"Italian Game","Opening","Another historical opening, likely to lead to the Giuoco Piano or more aggressive ‘Fried Liver Attack’.",1],
-[28,"Slav Defense","Opening","A fighting option against the Queen’s Gambit focusing on pawn structure and dark square maneuvers.",1],
-[29,"London System","Opening","A stable, reliable opening arising from d4… which may also bore your opponent to sleep.",1],
-[30,"Classical Chess","Time control","The most “official” time control, often regarded as the gold standard for competitive play.",1],
-[31,"Rapid Chess","Time control","A happy medium between Classical and Blitz chess.",1],
-[32,"Blitz Chess","Time control","A favorite time control for casual chess, often employed in social environments and online.",1],
-[33,"Check","","",0],
-[34,"Online Chess","","",0],
-[35,"Correspondence Chess","","",0],
-[36,"Stalemate","","",0],
-[37,"Castling","","",0],
-[38,"Tempo","","",0],
-[39,"En Passant","","",0],
-[40,"Blindfold Chess","","",0],
-[41,"Bullet Chess","","",0],
-[42,"Checkmate","","",0],
-[43,"Zugzwang","","",0],
-[44,"Chessboxing","","",0],
-[45,"Fifty-Move Rule","","",0],
-[46,"Threefold Repetition","","",0],
-[47,"Fork","","",0],
-[48,"Pin","","",0],
-[49,"Skewer","","",0],
-[50,"Prophylaxis","","",0],
-[51,"King Safety","","",0],
-[52,"Paul Morphy","Legend","An American who dominated the global chess scene in the 1800s, known for his blindfold simuls.",1],
-[53,"Wilhelm Steinitz","Legend","The first official chess world champion, achieved by defeating Zukertort in 1886.",1],
-[54,"Emanuel Lasker","Legend","The longest undisputed reign of any world champion, holding the title for 27 years from 1894 to 1921",1],
-[55,"José Raúl Capablanca","Legend","The third chess world champion ushered in a modern era of chess with his exceptional precision & endgame play.",1],
-[56,"Ruy López de Segura","Legend","A Spanish priest and strong chess player who popularized early opening theory.",1],
-[57,"Howard Staunton","Legend","The English player who championed standardized, international customs for chess.",1],
-[58,"The Immortal Game","Famous game","Anderssen gave up both rooks, a bishop, and his queen, for checkmate, defining the romantic era of chess.",1],
-[59,"The Gold Coin Game","Famous game","The game containing a move so beautiful that spectators showered the board with gold coins.",1],
-[60,"The Opera Game","Famous game","Morphy’s brilliant attacking masterpiece, played against two aristocrats during an opera.",1],
-[61,"Game of the Century","Famous game","A queen sacrifice followed by a stunning knight windmill, proving the power of superior calculation.",1],
-[62,"Expert","Title","A well-respected chess title achieved through rigorous training and dedication.",1],
-[63,"Master","Title","An elite title reflecting the top percentile of competitive players, lauded in society as a top intellectual achievement.",1],
-[64,"Grandmaster","Title","Congratulations, you have proved your skill and become the ultimate master of squares.",1],
-[65,"Stalemate","","",0],
-[66,"Bullet Chess","","",0],
-[67,"Chessboxing","","",0],
-[68,"Paul Morphy","","",0],
-[69,"José Raúl Capablanca","","",0],
-[70,"The Gold Coin Game","","",0],
-[71,"Game of the Century","","",0],
-[72,"Grandmaster","","",0],
-[73,"Stalemate","Concept","You aren’t in check, but there are no legal moves on the board... it’s a draw.",1],
-[74,"Bullet Chess","Game type","The fastest time control! Pieces move at Mach speeds, watch out for your clock.",1],
-[75,"Chessboxing","Game type","Alternating rounds of chess and boxing, where you can win by checkmate or knockout.",1],
-[76,"Paul Morphy","Legend","An American who dominated the global chess scene in the 1800s, known for his blindfold simuls.",1],
-[77,"José Raúl Capablanca","Legend","The third chess world champion ushered in a modern era of chess with his exceptional precision & endgame play.",1],
-[78,"The Gold Coin Game","Famous game","The game containing a move so beautiful that spectators showered the board with gold coins.",1],
-[79,"Game of the Century","Famous game","A queen sacrifice followed by a stunning knight windmill, proving the power of superior calculation.",1],
-[80,"Grandmaster","Title","Congratulations, you have proved your skill and become the ultimate master of squares.",1]];
 /* ================================================================
-   THE SET: 80 numbered cards, rendered from the First Edition checklist
+   CATALOG: search, rarity filter, board view, card details.
+   The tiles are already in the HTML (built from data/cards.json),
+   so the catalog reads and indexes without JavaScript; this only
+   filters them and opens details.
    ================================================================ */
 (function(){
 "use strict";
-var TIERS=[
-  {k:'common',   label:'Common',      glyph:'♟', lo:1,  hi:32},
-  {k:'uncommon', label:'Uncommon',    glyph:'♞', lo:33, hi:51},
-  {k:'rare',     label:'Rare',        glyph:'♜', lo:52, hi:64},
-  {k:'secret',   label:'Secret Rare', glyph:'♛', lo:65, hi:72},
-  {k:'mono',     label:'Monochrome',  glyph:'♚', lo:73, hi:80}
-];
-function tierOf(n){
-  for(var i=0;i<TIERS.length;i++) if(n>=TIERS[i].lo&&n<=TIERS[i].hi) return TIERS[i];
-  return TIERS[0];
+/* The one place the shop address lives in script. Every Shop link in
+   the markup carries data-shop-link and is pointed here on load, and
+   tools/check_site.py fails the build if any of them drifts. */
+var SHOP_URL='https://chess-trading-cards.myshopify.com/';
+document.querySelectorAll('[data-shop-link]').forEach(function(a){ a.href=SHOP_URL; });
+
+var DATA=JSON.parse(document.getElementById('card-data').textContent);
+var CARDS=DATA.cards, BY={};
+CARDS.forEach(function(c){ BY[c.sequence]=c; });
+var TIERCLS={'Common':'common','Uncommon':'uncommon','Rare':'rare','Secret Rare':'secret','Monochrome':'mono'};
+var GLYPH={'Common':'\u265F','Uncommon':'\u265E','Rare':'\u265C','Secret Rare':'\u265B','Monochrome':'\u265A'};
+
+/* ---- mobile menu ---- */
+var menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('siteNav');
+function setMenu(open){ nav.classList.toggle('is-open',open); menuBtn.setAttribute('aria-expanded',String(open)); }
+menuBtn.addEventListener('click',function(){ setMenu(!nav.classList.contains('is-open')); });
+nav.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&nav.classList.contains('is-open')){ setMenu(false); menuBtn.focus(); }
+});
+
+/* ---- filter ---- */
+var q=document.getElementById('q'), grid=document.getElementById('catalog'),
+    items=[].slice.call(grid.querySelectorAll('li')), countEl=document.getElementById('count'),
+    empty=document.getElementById('empty'), boardWrap=document.getElementById('boardWrap'),
+    form=document.getElementById('catTools');
+function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,"'").trim(); }
+function matches(c,term,rar){
+  if(rar!=='all'&&c.rarity!==rar) return false;
+  if(!term) return true;
+  var t=term.replace(/^#/,'');
+  if(/^\d+(\/64)?$/.test(t)) return String(c.sequence)===t.split('/')[0];
+  return norm(c.title).indexOf(t)!==-1||norm(c.category).indexOf(t)!==-1;
 }
-function card(n){ return CARDS[n-1]; }
-function pad(n){ return (n<10?'00':n<100?'0':'')+n; }
-// only the Monochromes ship art, so this is only ever called for #73-80
-function imgSrc(c){ return 'cards/card-'+pad(c[0])+'.png'; }
-
-// card in the list -> its Secret Rare number -> its Monochrome number
-var CHAINS=[[36,65,73],[41,66,74],[44,67,75],[52,68,76],
-            [55,69,77],[59,70,78],[61,71,79],[64,72,80]];
-var PROMOTED={}; CHAINS.forEach(function(c){ PROMOTED[c[0]]=1; });
-
-/* ---------------- the board: the 64-card core set ---------------- */
-(function(){
-  var board=document.getElementById('boardEl'), readout=document.getElementById('readout');
-  if(!board) return;
-  var FILES='abcdefgh';
-  // the holo sheen, keyed to the checklist's rarity glyph colours
-  var RAMP=[[120,204,252],[132,156,252],[201,166,240],[127,224,192]];
-  function sheen(t){
-    t=(t%1+1)%1;
-    var f=t*RAMP.length, i=Math.floor(f), m=f-i;
-    var a=RAMP[i%RAMP.length], b=RAMP[(i+1)%RAMP.length];
-    return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*m);}).join(',')+')';
-  }
-  var frag=document.createDocumentFragment();
-  for(var i=0;i<64;i++){
-    var row=Math.floor(i/8), col=i%8, rank=8-row, n=i+1, c=card(n), t=tierOf(n);
-    var sq=document.createElement('div');
-    sq.className='sq sq--'+t.k+' '+(((col+rank)%2===0)?'sq--lt':'sq--dk')+
-                 (PROMOTED[n]?' sq--promo':'');
-    if(t.k==='rare'){
-      var base=col/8;
-      sq.style.setProperty('--a',(58+col*29)+'deg');
-      sq.style.setProperty('--c1',sheen(base));
-      sq.style.setProperty('--c2',sheen(base+0.07));
-      sq.style.setProperty('--c3',sheen(base+0.14));
-    }
-    sq.dataset.n=n; sq.dataset.sqr=FILES[col]+rank; sq.dataset.tier=t.label;
-    sq.dataset.name=c[1];
-    var num=document.createElement('span');
-    num.className='num'; num.textContent=pad(n);
-    sq.appendChild(num); frag.appendChild(sq);
-  }
-  board.appendChild(frag);
-
-  var idle='<b>a8</b><span class="sep">/</span><span>Card 1</span>'+
-           '<span class="sep">&rarr;</span><b>h1</b><span class="sep">/</span><span>Card 64</span>';
-  readout.innerHTML=idle;
-  function render(sq){
-    readout.innerHTML='<b>'+sq.dataset.sqr+'</b><span class="sep">/</span>'+
-      '<span>#'+sq.dataset.n+' '+sq.dataset.name+'</span>'+
-      '<span class="sep">/</span><b>'+sq.dataset.tier+'</b>'+
-      (sq.classList.contains('sq--promo')
-        ?'<span class="note">This card also has Secret Rare and Monochrome variations.</span>':'');
-  }
-  /* Hover previews, a click pins. Once a square is pinned the readout stops
-     following the cursor, so a card can actually be read without holding the
-     mouse still on its square. Clicking another square moves the pin. */
-  var pinned=null;
-  board.addEventListener('mouseover',function(e){
-    if(pinned) return;
-    var sq=e.target.closest('.sq'); if(sq) render(sq);
+function state(){
+  return { term:norm(q.value), rar:form.querySelector('[name=rar]:checked').value,
+           view:form.querySelector('[name=view]:checked').value };
+}
+function apply(){
+  var s=state(), n=0;
+  items.forEach(function(li){
+    var ok=matches(BY[+li.dataset.seq],s.term,s.rar); li.hidden=!ok; if(ok) n++;
   });
-  board.addEventListener('click',function(e){
-    var sq=e.target.closest('.sq'); if(!sq) return;
-    if(pinned) pinned.classList.remove('sq--pinned');
-    pinned=sq; sq.classList.add('sq--pinned');
-    render(sq);
-  });
-  board.addEventListener('mouseleave',function(){
-    if(!pinned) readout.innerHTML=idle;
-  });
-})();
+  var board=s.view==='board';
+  grid.hidden=board; boardWrap.hidden=!board;
+  if(board){ renderBoard(s); }
+  var shown=board ? boardCount : n;
+  empty.hidden=shown!==0;
+  countEl.textContent = shown===80&&!board ? 'Showing all 80 cards'
+    : board ? 'Board view: '+boardCount+' of 64 core cards match'
+    : 'Showing '+n+' of 80 cards';
+}
+q.addEventListener('input',apply);
+form.addEventListener('change',apply);
+form.addEventListener('submit',function(e){ e.preventDefault(); });
+function reset(){ q.value=''; form.querySelector('[name=rar][value=all]').checked=true; apply(); q.focus(); }
+document.getElementById('reset').addEventListener('click',reset);
+document.getElementById('reset2').addEventListener('click',reset);
 
-/* ---------------- variation rows ---------------- */
-(function(){
-  var host=document.getElementById('promoGrid'); if(!host) return;
-  host.innerHTML=CHAINS.map(function(ch){
-    return '<div class="chain"><b>'+card(ch[0])[1]+'</b>'+
-      '<span class="steps"><i>#'+ch[0]+'</i><em>&rarr;</em>'+
-      '<i class="s2">#'+ch[1]+'</i><em>&rarr;</em>'+
-      '<i class="s3">#'+ch[2]+'</i></span></div>';
-  }).join('');
-})();
-
-/* ---------------- monochrome showcase ---------------- */
-(function(){
-  var host=document.getElementById('monoStrip'); if(!host) return;
+/* ---- board: #1-64, a8 to h1, roving tabindex with arrow keys ---- */
+var boardEl=document.getElementById('board'), boardCount=64, focusIdx=0, built=false;
+function coord(n){ var i=n-1; return 'abcdefgh'[i%8]+(8-Math.floor(i/8)); }
+function buildBoard(){
   var out='';
-  for(var n=73;n<=80;n++){
-    var c=card(n);
-    out+='<figure><img loading="lazy" src="'+imgSrc(c)+'" width="399" height="544" alt="'+
-      c[1]+', Monochrome card number '+n+'"><figcaption>'+c[1]+
-      ' <span>#'+n+'</span></figcaption></figure>';
+  for(var r=0;r<8;r++){
+    out+='<div role="row" style="display:contents">';
+    for(var f=0;f<8;f++){
+      var n=r*8+f+1, c=BY[n], light=(r+f)%2===0;
+      out+='<button type="button" role="gridcell" class="sq '+(light?'l':'d')+'" data-seq="'+n+'" tabindex="-1" '+
+        'aria-label="'+coord(n)+': #'+n+' '+esc(c.title)+', '+c.rarity+'">'+
+        '<span class="n">'+n+'</span><span class="c" aria-hidden="true">'+coord(n)+'</span></button>';
+    }
+    out+='</div>';
   }
-  host.innerHTML=out;
-})();
+  boardEl.innerHTML=out; built=true;
+  var sq=boardEl.querySelectorAll('.sq'); sq[0].tabIndex=0;
+  boardEl.addEventListener('keydown',function(e){
+    var k={ArrowRight:1,ArrowLeft:-1,ArrowDown:8,ArrowUp:-8,Home:-99,End:99}[e.key];
+    if(k===undefined) return; e.preventDefault();
+    var i=focusIdx;
+    if(k===-99) i=Math.floor(i/8)*8; else if(k===99) i=Math.floor(i/8)*8+7;
+    else if(k===1&&i%8<7) i++; else if(k===-1&&i%8>0) i--;
+    else if(k===8&&i<56) i+=8; else if(k===-8&&i>7) i-=8;
+    sq[focusIdx].tabIndex=-1; focusIdx=i; sq[i].tabIndex=0; sq[i].focus();
+  });
+  boardEl.addEventListener('click',function(e){ var b=e.target.closest('.sq'); if(b) openCard(+b.dataset.seq,b); });
+}
+function renderBoard(s){
+  if(!built) buildBoard();
+  boardCount=0;
+  boardEl.querySelectorAll('.sq').forEach(function(b){
+    var ok=matches(BY[+b.dataset.seq],s.term,s.rar); b.classList.toggle('dim',!ok); if(ok) boardCount++;
+  });
+}
+
+/* ---- card details ---- */
+var dlg=document.getElementById('cardDlg'), body=document.getElementById('dlgBody'), lastFocus=null;
+function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];}); }
+function idLine(c){
+  var variant = c.rarity==='Secret Rare'||c.rarity==='Monochrome' ? c.rarity : 'Base';
+  return '2026 \u00b7 Foorest Corporation \u00b7 Chess Trading Cards First Edition \u00b7 '+c.title+' \u00b7 #'+c.printedNumber+' \u00b7 '+variant;
+}
+function face(c){
+  var cls=TIERCLS[c.rarity];
+  if(c.frontImage) return '<span class="face dlg-face"><img src="'+c.frontImage+'" width="399" height="544" alt="'+esc(c.alt)+'"></span>';
+  return '<span class="face dlg-face"><span class="plate-bar bar-'+cls+'"></span><span class="plate">'+
+    '<span class="plate-no">'+c.sequence+'<small>/64</small></span><span class="plate-title">'+esc(c.title)+'</span>'+
+    '<span class="plate-note mono">Card art is not published online</span></span></span>';
+}
+function openCard(n,from){
+  var c=BY[n], cls=TIERCLS[c.rarity];
+  var rel=c.relatedSequences.map(function(r){ var x=BY[r];
+    return '<button type="button" class="step" data-seq="'+r+'">#'+x.printedNumber+' '+x.rarity+'</button>'; }).join('');
+  body.innerHTML=face(c)+'<div>'+
+    '<p class="mono" style="margin:0 0 8px;color:var(--muted)">#'+c.printedNumber+'</p>'+
+    '<h3 id="dlgTitle">'+esc(c.title)+'</h3>'+
+    '<span class="badge b-'+cls+'"><i aria-hidden="true">'+GLYPH[c.rarity]+'</i>'+c.rarity+' &middot; '+c.piece+'</span>'+
+    '<p style="margin:16px 0 0">'+esc(c.description||'')+'</p>'+
+    '<dl class="dl"><dt>Printed number</dt><dd>'+c.printedNumber+'</dd><dt>Category</dt><dd>'+esc(c.category)+'</dd>'+
+    '<dt>Finish</dt><dd>'+esc(c.finish)+'</dd><dt>Set</dt><dd>Chess Trading Cards First Edition, 2026</dd>'+
+    '<dt>Publisher</dt><dd>Foorest Corporation</dd><dt>Artist</dt><dd>stinmaster (Austin McDonald)</dd></dl>'+
+    (rel?'<p style="margin:0;font-weight:700">Same card, other versions</p><div class="related">'+rel+'</div>':'')+
+    '<p style="margin:18px 0 6px;font-weight:700">Identification summary</p>'+
+    '<div class="idbox"><code id="idText">'+esc(idLine(c))+'</code><button type="button" class="btn btn--quiet" id="copyId">Copy</button></div>'+
+    '</div>';
+  body.querySelectorAll('.step').forEach(function(b){ b.addEventListener('click',function(){ openCard(+b.dataset.seq); }); });
+  var cp=document.getElementById('copyId');
+  cp.addEventListener('click',function(){
+    var t=document.getElementById('idText').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ cp.textContent='Copied'; },
+      function(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('idText'));
+        var s=getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent='Selected'; });
+  });
+  if(from) lastFocus=from;
+  if(!dlg.open) dlg.showModal();
+  document.getElementById('dlgClose').focus();
+}
+document.getElementById('dlgClose').addEventListener('click',function(){ dlg.close(); });
+dlg.addEventListener('close',function(){ if(lastFocus) lastFocus.focus(); });
+dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+grid.addEventListener('click',function(e){ var b=e.target.closest('.tile'); if(b) openCard(+b.dataset.seq,b); });
+document.querySelectorAll('[data-open-card]').forEach(function(b){
+  b.addEventListener('click',function(){ openCard(+b.dataset.openCard,b); });
+});
+apply();
 })();
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- pack:start -->
 <script>
 (function(){
 "use strict";
-var gate=document.getElementById('gate'), site=document.getElementById('site'),
-    cue=document.getElementById('cue'), flash=document.getElementById('flash'),
+var gate=document.getElementById('gate'), cue=document.getElementById('cue'), flash=document.getElementById('flash'),
     veil=document.getElementById('veil'), skipBtn=document.getElementById('skip'),
     cvs=document.getElementById('gl'), html=document.documentElement;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function open(){
+var openBtn=document.getElementById('openPack'), booted=false, used=false;
+/* The pack is optional now: it never stands between a visitor and the
+   page. It opens from its own button, Skip or Escape closes it at any
+   point, and it hands focus back to the button that opened it. */
+function close(){
   html.classList.remove('is-locked');
-  site.classList.add('is-in');
-  try{sessionStorage.setItem('ctc_opened','1');}catch(e){}
-  /* The gate is a fixed overlay, so there is nothing to scroll from: it is
-     simply taken away and the site fades up behind it. By the time this runs
-     the veil is fully opaque, so the swap is not visible. */
   gate.classList.add('is-skipped');
-  scrollTo(0,0);
+  document.removeEventListener('keydown',onKey);
+  if(booted) used=true;
+  if(openBtn) openBtn.focus();
 }
-skipBtn.addEventListener('click',open);
-
-/* Back to the sealed pack. This reloads rather than resetting in place: the
-   tear mutates shader uniforms, the strip and body transforms, six material
-   opacities, the camera and the glow, and unwinding all of that by hand is
-   far easier to get subtly wrong than to just build the scene again. The
-   textures are already cached, so it is not a real fetch. */
-var replayBtn=document.getElementById('replay');
-if(replayBtn){
-  if(!window.THREE) replayBtn.hidden=true;   // nothing to replay without WebGL
-  replayBtn.addEventListener('click',function(){
-    try{ sessionStorage.removeItem('ctc_opened'); }catch(e){}
-    if('scrollRestoration' in history) history.scrollRestoration='manual';
-    scrollTo(0,0);
-    location.reload();
-  });
+var open=close;   // the tear sequence calls open() when it finishes
+function onKey(e){ if(e.key==='Escape'){ e.preventDefault(); close(); } }
+skipBtn.addEventListener('click',close);
+function show(){
+  /* A torn pack cannot be resealed in place: the tear mutates shader
+     uniforms, transforms, opacities and the camera. Reload and reopen
+     instead; the textures are cached. */
+  if(used){ try{ sessionStorage.setItem('ctc_pack','1'); }catch(e){} location.reload(); return; }
+  gate.classList.remove('is-skipped');
+  html.classList.add('is-locked');
+  document.addEventListener('keydown',onKey);
+  if(!booted){ booted=true; boot(); }
+  cvs.focus();
 }
-
-var seen=false; try{ seen=sessionStorage.getItem('ctc_opened')==='1'; }catch(e){}
-if(seen||!window.THREE){ gate.classList.add('is-skipped'); site.classList.add('is-in'); }
-else{ html.classList.add('is-locked'); boot(); }
-
-var io=new IntersectionObserver(function(en){en.forEach(function(x){
-  if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target);}});},
-  {threshold:.14,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rise').forEach(function(el){io.observe(el);});
+function loadThree(cb){
+  if(window.THREE) return cb();
+  var sc=document.createElement('script');
+  sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.onload=cb;
+  sc.onerror=function(){ if(openBtn){ openBtn.textContent='Pack unavailable'; openBtn.disabled=true; } };
+  document.head.appendChild(sc);
+}
+if(openBtn){
+  openBtn.addEventListener('click',function(){ openBtn.setAttribute('aria-busy','true'); loadThree(function(){ openBtn.removeAttribute('aria-busy'); show(); }); });
+  var again=false; try{ again=sessionStorage.getItem('ctc_pack')==='1'; sessionStorage.removeItem('ctc_pack'); }catch(e){}
+  if(again){ var t=document.getElementById('openPack'); if(t) t.scrollIntoView({block:'center'}); loadThree(show); }
+}
 
 
 /* ================================================================
@@ -807,7 +929,7 @@ function boot(){
 
   try{
     renderer=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true,powerPreference:'high-performance'});
-  }catch(e){ gate.classList.add('is-skipped'); site.classList.add('is-in'); return; }
+  }catch(e){ close(); if(openBtn){ openBtn.textContent='Pack unavailable'; openBtn.disabled=true; } return; }
   renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
   renderer.outputEncoding=THREE.sRGBEncoding;
   // the pack is printed artwork, so don't let a filmic curve desaturate it
@@ -1312,7 +1434,7 @@ function boot(){
     // the veil fades over .45s, so start it early enough to be fully opaque
     // by EXIT_MS, when the gate is taken away
     setTimeout(function(){ veil.style.opacity='1'; },EXIT_MS*0.82);
-    setTimeout(open,EXIT_MS);
+    setTimeout(open,reduce?350:EXIT_MS);
   }
 
   /* ---------- easing ---------- */
@@ -1321,6 +1443,8 @@ function boot(){
 
   /* ---------- loop ---------- */
   function frame(now){
+    // the pack is closed for good once it has been hidden; stop drawing
+    if(gate.classList.contains('is-skipped')) return;
     requestAnimationFrame(frame);
     if(!last) last=now;
     var dt=Math.min(0.05,(now-last)/1000); last=now;
@@ -1385,7 +1509,7 @@ function boot(){
     // parallax + idle float, both smoothed
     px += (tpx-px)*(1-Math.exp(-4*dt));
     py += (tpy-py)*(1-Math.exp(-4*dt));
-    var idle=opened?0:1;
+    var idle=(opened||reduce)?0:1;
     // spin carries on after release, then settles
     if(!dragging&&Math.abs(spinVel)>0.0005){
       spin+=spinVel*dt; spinVel*=Math.exp(-2.1*dt);
@@ -1401,4 +1525,6 @@ function boot(){
 }
 })();
 </script>
+<!-- pack:end -->
+</body>
 </html>
