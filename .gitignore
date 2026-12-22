@@ -1,6 +1,9 @@
 .DS_Store
 .claude/settings.local.json
 
+# Wrangler's local state and build cache, if the CLI is ever run from here.
+.wrangler/
+
 # Source documents. They are large, and anything committed here is publicly
 # downloadable from GitHub Pages, so publishing them would put the full print
 # files and every card's art on the open web. Keep them local.
@@ -8,5 +11,7 @@ First Edition Checklist/
 Box Design (AI File)/
 Pack Design (Booster Bag)/
 *.pdf
+# ...except the 2026 Collector Report download, which is meant to be public
+!2026/Chess-Trading-Cards-2026-Collector-Report.pdf
 *.pages
 Screen Shot *.png

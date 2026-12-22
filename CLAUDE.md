@@ -180,6 +180,34 @@ build step for the page itself.
 
 ---
 
+## The 2026 Collector Report (`/2026/`)
+
+Added 2026-12-22 from the owner's supplied bundle (`CLAUDE-HANDOFF.md`).
+It is a self-contained static page in `2026/` with its own `styles.css`,
+`cards.js`, `regions.js` and `app.js`; nothing in it is shared with the
+home page, so its styles cannot leak. GitHub Pages redirects `/2026` to
+`/2026/`, and all of its asset paths are relative.
+
+- Keep the supplied design, first-person copy, photos and order bands as
+  they are. The one local change is a 359px rule at the end of
+  `2026/styles.css` that stops the cover link overlapping "Read the
+  report" on the narrowest phones.
+- **Owner decision:** the report shows art for all 84 cards (1-64 base,
+  65-72 Secret Rares, 73-80 Monochromes, 81-84 Halloween promos). That
+  supersedes the "Monochromes only" rule above for `2026/` only; the home
+  page catalog still shows only Monochrome art.
+- The PDF is the one PDF allowed in git (see the `!2026/...pdf` line in
+  `.gitignore`). It is about 37 MB, under GitHub's 100 MB file limit.
+- Never add exact order counts, transaction values, addresses or source
+  exports. `regions.js` holds relative bands only.
+- The browser key `ctc:2026:collection:v1` holds readers' checklists:
+  keep it, and keep the card array order stable.
+- The home page links it from under the hero buttons and from the footer.
+  `tools/check_site.py` checks those links, the report's shop link and
+  that every file the report names exists.
+
+---
+
 ## Working here
 
 Push to `main` publishes to the live site within about a minute. There is

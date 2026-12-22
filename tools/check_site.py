@@ -62,6 +62,26 @@ if "\u2014" in doc or "&mdash;" in doc:
 if re.search(r'"@type"\s*:\s*"(Product|Offer)"', doc):
     fails.append("Product/Offer structured data found")
 
+# 5. the 2026 Collector Report (/2026/)
+rep_dir = ROOT / "2026"
+if rep_dir.exists():
+    rep = (rep_dir / "index.html").read_text(encoding="utf-8")
+    for u in set(re.findall(r"https?://[^\s\"'<>]*shopify[^\s\"'<>]*", rep)):
+        if u != SHOP_URL:
+            fails.append(f"report: unexpected shop address {u}")
+    for ref in set(re.findall(r'(?:src|href|poster)="([^"#:]+)"', rep)):
+        if not (rep_dir / ref).exists():
+            fails.append(f"report: missing file {ref}")
+    for js in ("cards.js", "regions.js", "app.js"):
+        for ref in set(re.findall(r"'(assets/[^']+\.(?:webp|jpg|png|mp4))'", (rep_dir / js).read_text(encoding="utf-8"))):
+            if not (rep_dir / ref).exists():
+                fails.append(f"report: {js} names missing file {ref}")
+    if 'href="https://chesstradingcard.com/2026/"' not in rep:
+        fails.append("report: canonical should be https://chesstradingcard.com/2026/")
+    if doc.count('href="/2026/"') < 2:
+        fails.append("home page should link the report near the hero and in the footer")
+    print("report: checked")
+
 for f in fails:
     print("FAIL", f)
 print("OK" if not fails else f"{len(fails)} failure(s)")
