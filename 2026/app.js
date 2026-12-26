@@ -58,8 +58,17 @@ function grid(){
  $('progress').textContent=collection.size+' / 84 collected'+(persistent?'':' · This session only');
  $('grid').innerHTML=match.slice(0,limit).map(i=>'<a href="#card-'+i+'" class="card"><img loading="lazy" alt="" src="assets/cards/'+i+'.webp"><small>'+number(i)+(collection.has(i)?' ✓':'')+'</small>'+cards[i-1][0]+'</a>').join('')||'<span>No matching cards.</span>';
  $('more').hidden=match.length<=limit;
+ return match.length;
 }
-$('query').oninput=$('filter').onchange=()=>{limit=12;grid()};
+// analytics.js defines ctcTrack and ctcSearch; without it, or without consent, nothing is sent.
+const rarity=i=>i>80?'Halloween':i>72?'Monochrome':i>64?'Secret Rare':i>51?'Rare':i>32?'Uncommon':'Common';
+const cardInfo=i=>({card_name:cards[i-1][0],card_number:number(i).replace(/^0/,''),card_category:cards[i-1][1],card_rarity:rarity(i)});
+$('query').oninput=()=>{limit=12;const n=grid();window.ctcSearch?.($('query').value,n)};
+$('filter').onchange=()=>{
+ limit=12;grid();
+ const group=['All','Base set','Secret Rare','Monochrome','Halloween'][$('filter').selectedIndex];
+ if(group)window.ctcTrack?.('rarity_filter',{rarity:group});
+};
 $('more').onclick=()=>{const start=limit;limit+=12;grid();$('grid').children[start]?.focus({preventScroll:true})};
 grid();
 const groups=[36,41,44,52,55,59,61,64].map((id,k)=>[id,k+65,k+73]).concat([[83,84]]);
@@ -71,9 +80,11 @@ $('save').onclick=()=>{
  if(collection.has(current))collection.delete(current);else collection.add(current);
  try{localStorage.setItem(key,JSON.stringify([...collection]));persistent=true}catch{persistent=false}
  saved();grid();
+ window.ctcTrack?.('checklist_update',{checklist_action:collection.has(current)?'added':'removed',...cardInfo(current),checklist_total:collection.size});
 };
 function showCard(i){
  current=i;
+ window.ctcTrack?.('card_view',cardInfo(i));
  const [name,,desc]=cards[i-1];
  $('name').textContent=name;
  $('num').textContent=number(i)+' / '+kind(i);

@@ -184,8 +184,8 @@ build step for the page itself.
 
 Added 2026-12-22 from the owner's supplied bundle (`CLAUDE-HANDOFF.md`).
 It is a self-contained static page in `2026/` with its own `styles.css`,
-`cards.js`, `regions.js` and `app.js`; nothing in it is shared with the
-home page, so its styles cannot leak. GitHub Pages redirects `/2026` to
+`cards.js`, `regions.js` and `app.js`. The one file shared with
+  the home page is `/analytics.js`, so its styles cannot leak. GitHub Pages redirects `/2026` to
 `/2026/`, and all of its asset paths are relative.
 
 - Keep the supplied design, first-person copy, photos and order bands as
@@ -205,6 +205,40 @@ home page, so its styles cannot leak. GitHub Pages redirects `/2026` to
 - The home page links it from under the hero buttons and from the footer.
   `tools/check_site.py` checks those links, the report's shop link and
   that every file the report names exists.
+
+---
+
+## Analytics
+
+Google Analytics 4, property `G-6TPH1R90BQ`, added 2026-12-25. Everything
+lives in `analytics.js`, which both pages load once. Never paste a second
+Google tag into a page: visits would count twice.
+
+- **Consent first.** Google's tag is not requested until the visitor picks
+  Allow. No thanks, or Global Privacy Control, sends nothing. The choice is
+  kept in the browser key `ctc:analytics-consent:v1`, and the footer's
+  Privacy choices button changes it. Ad consent stays denied; only
+  analytics is ever granted.
+- **Live domain only.** Local previews send nothing.
+- **Attribution.** `utm_*` and ad click IDs in the address are carried onto
+  shop links and links between our own pages. Click IDs are dropped for a
+  visitor who said no.
+- **Cross-domain.** The linker names chesstradingcard.com and
+  chess-trading-cards.myshopify.com. Shopify needs the same measurement ID
+  before journeys join up.
+
+| Event | Parameters |
+|---|---|
+| `card_view` | `card_name`, `card_number`, `card_category`, `card_rarity` |
+| `shop_click` | `button_location`, `shop_destination` |
+| `pack_open` | `pack_name` (sent when the pack tears, not on the button) |
+| `rarity_filter` | `rarity` |
+| `card_search` | `search_type` (number or text), `results_count`, `has_results`. Never the text |
+| `checklist_update` | `checklist_action` (added or removed), the four card parameters, `checklist_total` |
+| `collector_report_view` | `report_year` |
+
+A new shop link needs a `data-shop-location`; `tools/check_site.py` fails
+without one.
 
 ---
 

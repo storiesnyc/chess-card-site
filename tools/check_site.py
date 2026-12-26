@@ -11,6 +11,8 @@
 3. Every card image the page uses exists in the repo, and only
    Monochrome art (#73-80) is shown in the page body.
 4. No em dashes, and no Product or Offer structured data.
+5. The 2026 report's links and files.
+6. Analytics loads once per page and every shop link names its location.
 """
 import json
 import pathlib
@@ -81,6 +83,25 @@ if rep_dir.exists():
     if doc.count('href="/2026/"') < 2:
         fails.append("home page should link the report near the hero and in the footer")
     print("report: checked")
+
+# 6. analytics: one shared file, one tag, every shop link labelled
+ga = (ROOT / "analytics.js").read_text(encoding="utf-8")
+pages = {"index.html": doc, "2026/index.html": (rep_dir / "index.html").read_text(encoding="utf-8")}
+if ga.count("G-6TPH1R90BQ") != 1:
+    fails.append("analytics: measurement ID should appear exactly once in analytics.js")
+if "\u2014" in ga:
+    fails.append("analytics: em dash found")
+for name, page in pages.items():
+    if len(re.findall(r'<script[^>]+src="(?:\.\./)?analytics\.js"', page)) != 1:
+        fails.append(f"analytics: {name} should load analytics.js exactly once")
+    if "googletagmanager" in page or "gtag(" in page:
+        fails.append(f"analytics: {name} has its own Google tag, which would count visits twice")
+    if "data-privacy-choices" not in page:
+        fails.append(f"analytics: {name} is missing the Privacy choices button")
+    for a in re.findall(r"<a\b[^>]*myshopify[^>]*>", page):
+        if "data-shop-location=" not in a:
+            fails.append(f"analytics: {name} shop link has no data-shop-location: {a[:90]}")
+print("analytics: checked")
 
 for f in fails:
     print("FAIL", f)

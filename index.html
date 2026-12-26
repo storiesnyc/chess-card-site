@@ -17,6 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="pack-photo-560.webp" type="image/webp">
 
+<script defer src="analytics.js"></script>
+
 <style>
 /* =====================================================================
    DESIGN: a collector's field guide with the energy of an art zine.
@@ -299,7 +301,9 @@ dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .foot a{color:var(--paper);text-decoration:none;font-weight:600;display:inline-block;padding:10px 0}
-.foot a:hover{color:var(--yellow)}
+.foot button{appearance:none;margin:0;padding:10px 0;border:0;background:none;color:var(--paper);font:inherit;font-weight:600;cursor:pointer}
+.foot button[hidden]{display:none}
+.foot a:hover,.foot button:hover{color:var(--yellow)}
 .foot p{margin:0}
 
 /* ============== PACK OPENING (optional overlay) ============== */
@@ -343,13 +347,13 @@ dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
 <header class="top">
   <div class="wrap top-in">
     <a href="#main" class="brand"><span class="brand-glyph" aria-hidden="true">&#9822;</span>Chess Trading Cards</a>
-    <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop shop-mobile" data-shop-link>Shop</a>
+    <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop shop-mobile" data-shop-link data-shop-location="header_mobile">Shop</a>
     <button type="button" class="menu-btn js-only" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
     <nav class="nav" id="siteNav" aria-label="Main">
       <a href="#cards">Cards</a>
       <a href="#rarity">Rarity</a>
       <a href="#art">The Art</a>
-      <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link>Shop</a>
+      <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link data-shop-location="header">Shop</a>
     </nav>
   </div>
 </header>
@@ -363,7 +367,7 @@ dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
       <h1 id="hero-title">Chess deserves <em>better</em> collectibles</h1>
       <p class="hero-sub">A hand-illustrated first edition built around the game. Eight cards per pack. Eighty numbered cards to discover.</p>
       <div class="actions">
-        <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link>Shop on Shopify
+        <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link data-shop-location="hero">Shop on Shopify
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a href="#cards" class="btn">Explore the cards</a>
       </div>
@@ -672,7 +676,7 @@ dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
     <img src="box-photo-900.webp" width="900" height="640" loading="lazy" alt="The First Edition booster box: contains 24 booster packs">
     <div>
       <h2 id="close-title">Chess deserves better collectibles</h2>
-      <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link>Shop on Shopify
+      <a href="https://chess-trading-cards.myshopify.com/" class="btn btn--shop" data-shop-link data-shop-location="page_bottom">Shop on Shopify
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </div>
@@ -683,11 +687,12 @@ dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
 <footer class="foot">
   <div class="wrap foot-in">
     <nav aria-label="Footer">
-      <a href="https://chess-trading-cards.myshopify.com/" data-shop-link>Shop</a>
+      <a href="https://chess-trading-cards.myshopify.com/" data-shop-link data-shop-location="footer">Shop</a>
       <a href="https://www.instagram.com/chesstradingcards/" rel="noopener">Instagram</a>
       <a href="https://www.kickstarter.com/projects/1599635132/chess-trading-cards-a-new-kind-of-chess-collectible" rel="noopener">Kickstarter</a>
       <a href="mailto:matthew@chesstradingcard.com">Contact</a>
       <a href="/2026/">2026 Collector Report</a>
+      <button type="button" data-privacy-choices hidden>Privacy choices</button>
     </nav>
     <div>
       <p>Illustrations by stinmaster (Austin McDonald)</p>
@@ -714,6 +719,9 @@ dialog.card-dlg::backdrop{background:rgba(23,23,22,.6)}
    ================================================================ */
 (function(){
 "use strict";
+/* analytics.js defines ctcTrack; without it, or without consent, this
+   does nothing. Events are listed in CLAUDE.md. */
+function track(name,params){ if(window.ctcTrack) window.ctcTrack(name,params); }
 /* The one place the shop address lives in script. Every Shop link in
    the markup carries data-shop-link and is pointed here on load, and
    tools/check_site.py fails the build if any of them drifts. */
@@ -765,11 +773,15 @@ function apply(){
   countEl.textContent = shown===80&&!board ? 'Showing all 80 cards'
     : board ? 'Board view: '+boardCount+' of 64 core cards match'
     : 'Showing '+n+' of 80 cards';
+  return shown;
 }
-q.addEventListener('input',apply);
-form.addEventListener('change',apply);
+q.addEventListener('input',function(){ var n=apply(); if(window.ctcSearch) window.ctcSearch(q.value,n); });
+form.addEventListener('change',function(e){
+  apply();
+  if(e.target.name==='rar') track('rarity_filter',{rarity:e.target.value==='all'?'All':e.target.value});
+});
 form.addEventListener('submit',function(e){ e.preventDefault(); });
-function reset(){ q.value=''; form.querySelector('[name=rar][value=all]').checked=true; apply(); q.focus(); }
+function reset(){ q.value=''; if(window.ctcSearch) window.ctcSearch('',0); form.querySelector('[name=rar][value=all]').checked=true; apply(); q.focus(); }
 document.getElementById('reset').addEventListener('click',reset);
 document.getElementById('reset2').addEventListener('click',reset);
 
@@ -848,6 +860,7 @@ function openCard(n,from){
         var s=getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent='Selected'; });
   });
   if(from) lastFocus=from;
+  track('card_view',{card_name:c.title,card_number:c.printedNumber,card_category:c.category,card_rarity:c.rarity});
   if(!dlg.open) dlg.showModal();
   document.getElementById('dlgClose').focus();
 }
@@ -907,7 +920,7 @@ function loadThree(cb){
 if(openBtn){
   openBtn.addEventListener('click',function(){ openBtn.setAttribute('aria-busy','true'); loadThree(function(){ openBtn.removeAttribute('aria-busy'); show(); }); });
   var again=false; try{ again=sessionStorage.getItem('ctc_pack')==='1'; sessionStorage.removeItem('ctc_pack'); }catch(e){}
-  if(again){ var t=document.getElementById('openPack'); if(t) t.scrollIntoView({block:'center'}); loadThree(show); }
+  if(again){ window.ctcPackReload=true; var t=document.getElementById('openPack'); if(t) t.scrollIntoView({block:'center'}); loadThree(show); }
 }
 
 
@@ -1431,6 +1444,7 @@ function boot(){
   function commit(){
     if(opened) return;
     opened=true; target=1; cue.style.opacity='0';
+    if(window.ctcTrack) window.ctcTrack('pack_open',{pack_name:'First Edition'});
     exitStart=performance.now();
     // softened from 0.55 so the flash does not wash out the spread it is
     // meant to be lighting
