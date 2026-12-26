@@ -1,10 +1,13 @@
 /* ================================================================
    ANALYTICS: Google Analytics 4, shared by the home page and /2026/.
 
-   - Nothing is requested from Google until the visitor chooses Allow.
-     No thanks, or a browser sending Global Privacy Control, means no
-     tag, no cookies and no events. The footer's Privacy choices button
-     reopens the question at any time.
+   - Visitors in the United States are counted unless they opt out.
+     Everyone else is asked first, and nothing is requested from Google
+     until they choose Allow. The device's time zone tells which, so no
+     location lookup is needed; if it is unclear, we ask.
+   - A visitor who has said no, or whose browser sends Global Privacy
+     Control, gets no tag, no cookies and no events, wherever they are.
+     The footer's Privacy choices button changes the answer at any time.
    - Pages report what happened through ctcTrack(name, params), which
      does nothing without consent, so no page depends on this file.
    - Runs on the live domain only, so previews never reach the reports.
@@ -25,9 +28,18 @@ var SHOP_HOST='chess-trading-cards.myshopify.com';
 var CAMPAIGN=/^(utm_[a-z_]+|gad_source|gad_campaignid)$/i;
 var CLICK_ID=/^(gclid|gbraid|wbraid|dclid|gclsrc|fbclid|msclkid|ttclid|twclid|li_fat_id|epik|sccid|rdt_cid)$/i;
 
+/* United States time zones, including the older names browsers still use */
+var US_ZONE=new RegExp('^(US/.+|Pacific/Honolulu|America/('+
+  'New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Shiprock|Los_Angeles|'+
+  'Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|'+
+  'Louisville|Indianapolis|Fort_Wayne|Knox_IN|(Kentucky|Indiana|North_Dakota)/.+))$');
+function inUS(){
+  try{ return US_ZONE.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''); }catch(e){ return false; }
+}
+
 var choice=null, loaded=false, banner=null;
 try{ choice=localStorage.getItem(KEY); }catch(e){}
-if(choice!=='granted'&&choice!=='denied') choice=navigator.globalPrivacyControl===true?'denied':null;
+if(choice!=='granted'&&choice!=='denied') choice=navigator.globalPrivacyControl===true?'denied':inUS()?'granted':null;
 
 window.dataLayer=window.dataLayer||[];
 function gtag(){ window.dataLayer.push(arguments); }
@@ -141,8 +153,7 @@ function ask(focus){
     var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
     banner=document.createElement('section');
     banner.className='ctc-ask'; banner.setAttribute('aria-label','Privacy choices');
-    banner.innerHTML='<p>Can we use Google Analytics cookies to see how this site is used? No analytics data is sent unless you allow it.</p>'+
-      '<div><button type="button" data-v="denied">No thanks</button><button type="button" data-v="granted">Allow</button></div>';
+    banner.innerHTML='<p></p><div><button type="button" data-v="denied"></button><button type="button" data-v="granted"></button></div>';
     banner.addEventListener('click',function(e){
       var v=e.target.getAttribute('data-v'); if(!v) return;
       decide(v);
@@ -150,6 +161,12 @@ function ask(focus){
     });
     document.body.appendChild(banner);
   }
+  var on=choice==='granted', b=banner.querySelectorAll('button');
+  banner.querySelector('p').textContent=on
+    ? 'We use Google Analytics cookies to see how this site is used. You can turn them off here.'
+    : 'Can we use Google Analytics cookies to see how this site is used? No analytics data is sent unless you allow it.';
+  b[0].textContent=on?'Turn off':'No thanks';
+  b[1].textContent=on?'Keep on':'Allow';
   banner.hidden=false;
   if(focus) banner.querySelector('button').focus();
 }

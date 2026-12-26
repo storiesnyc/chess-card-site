@@ -214,11 +214,13 @@ Google Analytics 4, property `G-6TPH1R90BQ`, added 2026-12-25. Everything
 lives in `analytics.js`, which both pages load once. Never paste a second
 Google tag into a page: visits would count twice.
 
-- **Consent first.** Google's tag is not requested until the visitor picks
-  Allow. No thanks, or Global Privacy Control, sends nothing. The choice is
-  kept in the browser key `ctc:analytics-consent:v1`, and the footer's
-  Privacy choices button changes it. Ad consent stays denied; only
-  analytics is ever granted.
+- **Consent.** Owner decision, 2026-12-25: visitors on a United States time
+  zone are counted automatically and can opt out; everyone else sees the
+  question first, and Google's tag is not requested until they pick Allow.
+  An unclear time zone counts as outside the US. A saved no, or Global
+  Privacy Control, sends nothing anywhere. The choice is kept in the browser
+  key `ctc:analytics-consent:v1`, and the footer's Privacy choices button
+  changes it. Ad consent stays denied; only analytics is ever granted.
 - **Live domain only.** Local previews send nothing.
 - **Attribution.** `utm_*` and ad click IDs in the address are carried onto
   shop links and links between our own pages. Click IDs are dropped for a
